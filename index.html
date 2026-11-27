@@ -1187,7 +1187,7 @@ body.qsopen{overflow:hidden}
   --g-meal:#D9480F;--g-meal-t:#FFF0E6;--g-stay:#6741D9;--g-stay-t:#F1ECFF;--g-move:#1971C2;--g-move-t:#E7F2FD;--g-park:#087F5B;--g-park-t:#E3F7EF;--g-etc:#6A6F79;--g-etc-t:#F1F1EE}
 html{zoom:var(--z)}
 @media (max-width:760px){:root{--z:1.1}}
-@media print{:root{--z:1}html{zoom:1!important}}
+@media print{:root{--z:1}html{zoom:1!important}body>*:not(#printArea){display:none!important}}
 body{letter-spacing:-.022em}
 .page,.page *,#printArea,#printArea *{letter-spacing:normal}
 
