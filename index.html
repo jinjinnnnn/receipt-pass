@@ -26,7 +26,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.5;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100vh}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.5;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:calc(100 * var(--vh1))}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -34,7 +34,7 @@ button{cursor:pointer}
 .hint{font-size:var(--fs-sm);color:var(--mute);line-height:1.45}
 
 /* ---------- layout ---------- */
-.app{display:grid;grid-template-columns:264px minmax(440px,1fr) clamp(380px,32vw,500px);flex:1;min-height:0}
+.app{display:grid;grid-template-columns:264px minmax(440px,1fr) clamp(380px,calc(32 * var(--vw1)),500px);flex:1;min-height:0}
 
 /* ---------- sidebar (asphalt) ---------- */
 .side{background:var(--asphalt);color:var(--on-asphalt);display:flex;flex-direction:column;min-height:0;border-right:1px solid #0B0C0E}
@@ -164,7 +164,7 @@ table.rows td input[data-c=desc]{min-width:110px}
 .pvbar .hint{margin-left:auto;font-family:var(--num);font-size:var(--fs-xs)}
 .pvbody{flex:1;overflow:auto;padding:22px}
 .pvscale{transform-origin:top left}
-.checks{padding:12px 20px 0;max-height:34vh;overflow:auto;border-top:1px solid var(--line);background:var(--paper-2)}
+.checks{padding:12px 20px 0;max-height:calc(34 * var(--vh1));overflow:auto;border-top:1px solid var(--line);background:var(--paper-2)}
 .checks:empty{display:none}
 .chk{position:relative;padding:8px 0 10px 16px;font-size:var(--fs-sm);color:var(--ink-2);border:0}
 .chk::before{content:"";position:absolute;left:0;top:10px;bottom:12px;width:3px;border-radius:2px}
@@ -189,16 +189,16 @@ table.rows td input[data-c=desc]{min-width:110px}
 /* ---------- modals / toast ---------- */
 .modal{position:fixed;inset:0;background:rgba(15,16,18,.52);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .modal.on{display:flex}
-.mbox{background:var(--surface);border-radius:var(--r-lg);width:min(620px,100%);max-height:88vh;overflow:auto;padding:22px 24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.28);border-top:4px solid var(--y)}
+.mbox{background:var(--surface);border-radius:var(--r-lg);width:min(620px,100%);max-height:calc(88 * var(--vh1));overflow:auto;padding:22px 24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.28);border-top:4px solid var(--y)}
 .mbox h3,.mhead b{margin:0 0 6px;font-size:var(--fs-lg);font-weight:800;letter-spacing:-.02em}
 .mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .mbox textarea{min-height:180px;font-family:var(--num);font-size:13px;margin-top:10px}
 .mfoot{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--asphalt);color:#fff;padding:10px 16px 10px 14px;border-left:3px solid var(--y);border-radius:var(--r);font-size:var(--fs-sm);font-weight:600;opacity:0;transition:opacity .2s var(--ease),transform .2s var(--ease);pointer-events:none;z-index:60;max-width:min(560px,90vw)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--asphalt);color:#fff;padding:10px 16px 10px 14px;border-left:3px solid var(--y);border-radius:var(--r);font-size:var(--fs-sm);font-weight:600;opacity:0;transition:opacity .2s var(--ease),transform .2s var(--ease);pointer-events:none;z-index:60;max-width:min(560px,calc(90 * var(--vw1)))}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* telegram picker */
-.tggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;max-height:54vh;overflow:auto;padding:2px}
+.tggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;max-height:calc(54 * var(--vh1));overflow:auto;padding:2px}
 .tgi{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;background:var(--surface);transition:border-color .15s}
 .tgi:hover{border-color:var(--ink)}
 .tgi img{width:100%;height:146px;object-fit:cover;display:block;background:var(--paper)}
@@ -211,10 +211,10 @@ table.rows td input[data-c=desc]{min-width:110px}
 
 /* phone-only chrome (hidden on desktop) */
 .mbar,#camIn{display:none}
-.mfull .mbox{width:100vw;height:100vh;max-height:none;border-radius:0;display:flex;flex-direction:column;padding:14px}
+.mfull .mbox{width:calc(100 * var(--vw1));height:calc(100 * var(--vh1));max-height:none;border-radius:0;display:flex;flex-direction:column;padding:14px}
 .mpvwrap{flex:1;overflow:auto;background:var(--paper-2);padding:8px;margin-top:8px}
 .msheet{align-items:flex-end;padding:0}
-.msheet .mbox{width:100vw;border-radius:10px 10px 0 0;padding:18px 18px 26px}
+.msheet .mbox{width:calc(100 * var(--vw1));border-radius:10px 10px 0 0;padding:18px 18px 26px}
 .sheetbtn{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:15px 2px;font-size:var(--fs-md);font-weight:700}
 .sheetbtn:last-child{border-bottom:0}
 .sheetbtn small{display:block;font-weight:400;color:var(--mute);font-size:var(--fs-sm);margin-top:2px}
@@ -254,7 +254,7 @@ table.rows td input[data-c=desc]{min-width:110px}
   table.rows td:nth-child(6){grid-column:5;grid-row:1}
   table.rows td.n{padding-top:10px;width:auto}
 }
-@media (min-width:761px) and (max-width:1100px){
+@media (min-width:761px) and (max-width:1320px){
   table.rows tr{grid-template-columns:20px minmax(0,1fr) 110px 30px}
   table.rows th:nth-child(3){display:none}
   table.rows th:nth-child(4){grid-column:3}
@@ -268,12 +268,12 @@ table.rows td input[data-c=desc]{min-width:110px}
 }
 
 /* ---------- laptop ---------- */
-@media (max-width:1280px){
+@media (max-width:1536px){
   .app{grid-template-columns:240px minmax(400px,1fr) 360px}
   .editor{padding:26px 28px 100px}
   .sec{padding-left:36px}
 }
-@media (max-width:1060px) and (min-width:761px){
+@media (max-width:1272px) and (min-width:761px){
   .app{grid-template-columns:220px 1fr 340px}
   .grid2{grid-template-columns:1fr}
   .sign-plate b{font-size:15px;letter-spacing:.1em}
@@ -357,7 +357,7 @@ table.rows td input[data-c=desc]{min-width:110px}
   --band:#1D1E20;
 }
 html,body{overflow-x:clip}
-body{height:100vh;display:flex;flex-direction:column}
+body{height:calc(100 * var(--vh1));display:flex;flex-direction:column}
 h1,h2,h3,.plate b,.gobtn,.tab,.tgbig .tt b,.signer .tt b{font-family:var(--head)}
 
 /* ---------- band ---------- */
@@ -506,7 +506,7 @@ body.docs .road{visibility:hidden}
 .note{font-size:12.5px;color:var(--mute);line-height:1.6;margin:0}
 
 /* ---------- 저장 전 확인 ---------- */
-.mconf .mbox{width:min(1180px,96vw);height:min(820px,92vh);display:grid;grid-template-columns:minmax(0,1fr) 440px;padding:0;gap:0}
+.mconf .mbox{width:min(1180px,calc(96 * var(--vw1)));height:min(820px,calc(92 * var(--vh1)));display:grid;grid-template-columns:minmax(0,1fr) 440px;padding:0;gap:0}
 .cf-l{display:flex;flex-direction:column;gap:12px;padding:22px;background:var(--paper-2);min-height:0}
 .warn{display:flex;gap:12px;background:var(--band);color:#fff;padding:13px 15px;font-size:14px;line-height:1.55}
 .warn b{color:var(--y)}
@@ -553,7 +553,7 @@ body.docs .road{visibility:hidden}
 .nxt-cta{margin-top:auto;height:56px;border:0;background:var(--y);color:#1D1E20;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--head)}
 
 /* ---------- inbox ---------- */
-.inbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0;max-height:56vh;overflow:auto}
+.inbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0;max-height:calc(56 * var(--vh1));overflow:auto}
 .ib{border:1.5px solid var(--line-2);background:#fff;padding:0;text-align:left;display:flex;flex-direction:column}
 .ib img{width:100%;height:140px;object-fit:cover;background:var(--paper-2)}
 .ib span{padding:8px 10px;font-size:12.5px}.ib b{display:block;font-size:13.5px}
@@ -563,7 +563,7 @@ body.docs .road{visibility:hidden}
 .mbar{display:none}
 
 /* ---------- 좁은 PC ---------- */
-@media (max-width:1280px) and (min-width:761px){
+@media (max-width:1536px) and (min-width:761px){
   .band{gap:16px;padding:0 20px}.road{margin:0 50px 0 0;min-width:200px}
   .plate{padding:0 22px}.plate b{font-size:20px}
   #vEdit{grid-template-columns:minmax(0,1fr) 480px}
@@ -571,7 +571,7 @@ body.docs .road{visibility:hidden}
   #vDocs{grid-template-columns:240px minmax(0,1fr) 300px}
   .credit b{font-size:17px}.credit span{font-size:13.5px}
 }
-@media (max-width:1060px) and (min-width:761px){
+@media (max-width:1272px) and (min-width:761px){
   .road{display:none}.signer .tt small{display:none}
   #vEdit{grid-template-columns:minmax(0,1fr) 440px}
   #vDocs{grid-template-columns:220px minmax(0,1fr)}.rule{display:none}
@@ -579,7 +579,7 @@ body.docs .road{visibility:hidden}
 
 /* ---------- 폰 ---------- */
 @media (max-width:760px){
-  body{height:auto;min-height:100vh}
+  body{height:auto;min-height:calc(100 * var(--vh1))}
   .band{grid-template-columns:auto 1fr;height:auto;padding:12px 16px 10px;gap:10px;border-bottom-width:5px}
   .plate{height:44px;padding:0 22px;border-radius:10px}.plate b{font-size:18px}
   .tabs{display:none}
@@ -606,7 +606,7 @@ body.docs .road{visibility:hidden}
   .mb .badge.on{display:flex}
   #vDocs.on{display:block}.tree,.rule{display:none}.fl{padding:16px}
   .fr{grid-template-columns:24px minmax(0,1fr) 80px;}.fr .mo,.fr .fmt,.fr .act{display:none}
-  .mconf .mbox{grid-template-columns:1fr;height:auto;max-height:92vh;overflow:auto}
+  .mconf .mbox{grid-template-columns:1fr;height:auto;max-height:calc(92 * var(--vh1));overflow:auto}
   .donev{inset:0;grid-template-columns:1fr;grid-template-rows:1fr auto}
   .pass{padding:0 22px 60px;align-items:flex-end}.pass .ok{font-size:44px;gap:14px}.pass .ck{width:46px;height:46px}.pass .ck .ico{width:28px;height:28px}
   .pass .joke{font-size:18px}.pass .info{display:none}.pass::after{bottom:30px}
@@ -705,8 +705,8 @@ button.plate:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .stage.grid{align-items:stretch;justify-content:stretch;padding:16px;overflow:auto}
 .rgrid{display:grid;grid-template-columns:repeat(var(--gc,2),minmax(0,1fr));gap:14px;width:100%;align-content:start}
 .rg{border:0;background:#fff;padding:0;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.08);text-align:left}
-.rg .im{display:block;height:min(46vh,420px);background:#F1EFE9;overflow:hidden}
-.rgrid:has(.rg:nth-child(3)) .rg .im{height:min(30vh,300px)}
+.rg .im{display:block;height:min(calc(46 * var(--vh1)),420px);background:#F1EFE9;overflow:hidden}
+.rgrid:has(.rg:nth-child(3)) .rg .im{height:min(calc(30 * var(--vh1)),300px)}
 .rg img{width:100%;height:100%;object-fit:contain}
 .rg .cap{display:flex;align-items:center;gap:8px;padding:9px 10px;font-size:13.5px}
 .rg .no{font-style:normal;font-family:var(--num);font-weight:700;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
@@ -878,7 +878,7 @@ button.plate:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .gstep img{display:block;width:100%;margin-top:10px;border-radius:10px;border:1px solid #E3E0D8}
 .tabs{gap:8px;align-items:flex-end}.tabs .instbtn{height:44px;margin-bottom:12px}
 .band{column-gap:20px}.road2{min-width:0;overflow:hidden}.road2 b{overflow:hidden;text-overflow:ellipsis}
-@media (max-width:1500px){.road2 b{display:none}}
+@media (max-width:1800px){.road2 b{display:none}}
 /* PC: 도움말을 옆에 붙이고 화면을 왼쪽으로 */
 @media (min-width:761px){
  body.helpdock .helpwrap{pointer-events:none}body.helpdock .helpbg{display:none}
@@ -915,7 +915,7 @@ button.plate:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #inboxList .ib b{display:block;font-size:15.5px}#inboxList .ib small{color:var(--mute)}
 #inboxList .ib:focus-within{outline:3px solid #FFC400}
 /* 작성 완료(최종) 화면 */
-.donev{grid-template-columns:minmax(0,1fr) min(560px,46vw)!important}
+.donev{grid-template-columns:minmax(0,1fr) min(560px,calc(46 * var(--vw1)))!important}
 .fin{padding:22px 24px 18px!important;gap:12px!important;overflow:auto}
 .fin .cftot{margin:0}
 .fin .checks:empty{display:none}
@@ -948,15 +948,15 @@ button.plate:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .road2 .dots i{cursor:pointer}.road2 .dots i:hover{background:#FFE071;color:#1D1E20}.road2 .dots i:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* PC 창이 좁을 때 위쪽 띠 */
 .band .tab span,.tgbig .tt b,.signer .tt b,.helpbtn em,.chg{white-space:nowrap}
-@media (max-width:1400px) and (min-width:761px){.road2 b{display:none}.tgbig .tt small,.signer .tt small{display:none}}
-@media (max-width:1200px) and (min-width:761px){.band{column-gap:12px;padding:0 16px}.helpbtn em{display:none}.helpbtn{padding:0 8px}.instbtn{font-size:0;padding:0 6px;gap:0}.instbtn img{margin:0}.signer .tt{display:none}}
-@media (max-width:1000px) and (min-width:761px){.road2{display:none}.tgbig .tt b{font-size:13px}.band .tab{padding:0 10px}}
-@media (max-width:860px) and (min-width:761px){.tgbig .tt{display:none}.band .tab span{display:none}}
+@media (max-width:1680px) and (min-width:761px){.road2 b{display:none}.tgbig .tt small,.signer .tt small{display:none}}
+@media (max-width:1440px) and (min-width:761px){.band{column-gap:12px;padding:0 16px}.helpbtn em{display:none}.helpbtn{padding:0 8px}.instbtn{font-size:0;padding:0 6px;gap:0}.instbtn img{margin:0}.signer .tt{display:none}}
+@media (max-width:1200px) and (min-width:761px){.road2{display:none}.tgbig .tt b{font-size:13px}.band .tab{padding:0 10px}}
+@media (max-width:1032px) and (min-width:761px){.tgbig .tt{display:none}.band .tab span{display:none}}
 /* 세부 내용 적요 칸 넓게 */
 table.rows td input[data-c="desc"]{min-width:120px}
 /* v10 */
 .road2 b{display:none!important}
-.donev{grid-template-columns:minmax(0,1fr) minmax(360px,33vw) minmax(340px,400px)!important}
+.donev{grid-template-columns:minmax(0,1fr) minmax(360px,calc(33 * var(--vw1))) minmax(340px,400px)!important}
 .finpv{background:#2C2D30;padding:16px;display:flex;min-height:0}
 .finpv .pvwrap{flex:1;min-height:0;border:0;border-radius:10px;background:#E9E6DE;display:flex;flex-direction:column}
 .finpv .pvh{padding:10px 14px;font-weight:800;font-size:14px;background:#fff;border-bottom:1px solid var(--line)}
@@ -965,8 +965,8 @@ table.rows td input[data-c="desc"]{min-width:120px}
 .fin .ba{padding:14px 16px}.fin .ba.p b{font-size:19px}
 .donev .pass{padding:0 40px 110px}
 .donev .pass .ok{font-size:64px}.donev .pass .slogan{font-size:68px}
-@media (max-width:1300px) and (min-width:761px){.donev{grid-template-columns:minmax(0,.7fr) minmax(320px,36vw) 340px!important}.donev .pass .ok{font-size:48px}.donev .pass .slogan{font-size:48px}}
-@media (max-width:760px){.donev{grid-template-columns:1fr!important;grid-template-rows:auto auto auto!important;overflow:auto}.finpv{min-height:60vh}}
+@media (max-width:1560px) and (min-width:761px){.donev{grid-template-columns:minmax(0,.7fr) minmax(320px,calc(36 * var(--vw1))) 340px!important}.donev .pass .ok{font-size:48px}.donev .pass .slogan{font-size:48px}}
+@media (max-width:760px){.donev{grid-template-columns:1fr!important;grid-template-rows:auto auto auto!important;overflow:auto}.finpv{min-height:calc(60 * var(--vh1))}}
 .qtip{position:relative;display:inline-flex;width:18px;height:18px;border-radius:50%;background:#1D1E20;color:#FFC400;font-size:11px;font-weight:800;align-items:center;justify-content:center;cursor:help;vertical-align:middle;margin-left:2px}
 .qtip .qtxt{display:none;position:absolute;left:0;top:24px;z-index:20;width:260px;background:#fff;color:#2B2A28;border:1.5px solid #1D1E20;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:400;line-height:1.6;text-align:left;box-shadow:3px 3px 0 #FFC400;white-space:normal}
 .qtip:hover .qtxt,.qtip:focus .qtxt{display:block}.qtip:focus-visible{outline:2px solid #FFC400}
@@ -987,29 +987,29 @@ button.qtip{border:0;padding:0;font-family:var(--num)}
 /* v11 */
 .fin .checks{max-height:none!important;overflow:visible!important;height:auto!important}
 .fin .checks *{white-space:normal}
-.donev .pass{align-items:flex-start!important;padding-top:9vh!important}
+.donev .pass{align-items:flex-start!important;padding-top:calc(9 * var(--vh1))!important}
 .donev .pass .ok{font-size:51px!important;gap:16px}.donev .pass .ck{width:60px;height:60px}.donev .pass .ck .ico{width:36px;height:36px}
 .donev .pass .slogan{font-size:54px!important;margin-top:14px}
-@media (max-width:1300px) and (min-width:761px){.donev .pass .ok{font-size:40px!important}.donev .pass .slogan{font-size:40px!important}}
+@media (max-width:1560px) and (min-width:761px){.donev .pass .ok{font-size:40px!important}.donev .pass .slogan{font-size:40px!important}}
 .seenbox{max-width:440px;text-align:center}.seenbox .bi{width:56px;height:56px;border-radius:50%;background:#FFC400;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:4px auto 10px}
 .seenbox h3{font-size:19px;margin:0 0 8px}.seenbox p{color:#555;line-height:1.6;margin:0 0 16px;font-size:15px}.seenbox .mfoot{justify-content:center}
 .fin .ba{padding:12px 14px}
 select[data-c="k"]:invalid,select[data-c="k"] option[value=""]{color:#C8402F}
 /* v12 */
 @media (min-width:761px){
- .donev{grid-template-columns:clamp(280px,24vw,380px) minmax(0,1fr) minmax(340px,400px)!important}
+ .donev{grid-template-columns:clamp(280px,calc(24 * var(--vw1)),380px) minmax(0,1fr) minmax(340px,400px)!important}
  .donev .pass{grid-column:1/3;grid-row:1;padding:0!important}
  .donev .pass::after{display:none}
- .donev .finpv{grid-column:2;grid-row:1;background:transparent;padding:clamp(180px,26vh,240px) 28px 24px 0;position:relative;z-index:1}
+ .donev .finpv{grid-column:2;grid-row:1;background:transparent;padding:clamp(180px,calc(26 * var(--vh1)),240px) 28px 24px 0;position:relative;z-index:1}
  .donev .finpv .pvwrap{box-shadow:0 12px 40px rgba(0,0,0,.45)}
  .donev .fin{grid-column:3;grid-row:1}
- .donev .pass .txt{position:absolute;left:40px;top:clamp(28px,5vh,56px);text-align:left;z-index:2}
+ .donev .pass .txt{position:absolute;left:40px;top:clamp(28px,calc(5 * var(--vh1)),56px);text-align:left;z-index:2}
 }
 .donev .pass .ok{display:none!important}
 .donev .pass .slogan{font-size:70px!important;margin:0!important;line-height:1.08}
-@media (max-width:1300px) and (min-width:761px){.donev .pass .slogan{font-size:56px!important}}
+@media (max-width:1560px) and (min-width:761px){.donev .pass .slogan{font-size:56px!important}}
 @media (max-width:760px){.donev .pass .slogan{font-size:46px!important}}
-.seenbox{max-width:520px!important;width:min(520px,92vw);padding:28px 28px 22px!important}
+.seenbox{max-width:520px!important;width:min(520px,calc(92 * var(--vw1)));padding:28px 28px 22px!important}
 .seenbox h3{font-size:23px!important;margin:4px 0 12px!important}
 .seenbox p{font-size:18px!important;line-height:1.65!important;color:#2B2A28!important;margin:0 0 6px!important;word-break:keep-all}
 .seenbox p.sm{font-size:15px!important;color:#6C6B67!important;margin-bottom:18px!important}
@@ -1018,12 +1018,12 @@ select[data-c="k"]:invalid,select[data-c="k"] option[value=""]{color:#C8402F}
 .seenbox .sbtns [data-sn="no"]{height:46px;font-size:16px;border-radius:12px}
 /* v13: 미리보기를 칸으로 */
 @media (min-width:761px){
- .donev{grid-template-columns:clamp(300px,24vw,380px) minmax(0,1fr) minmax(340px,400px)!important}
+ .donev{grid-template-columns:clamp(300px,calc(24 * var(--vw1)),380px) minmax(0,1fr) minmax(340px,400px)!important}
  .donev .pass{grid-column:1;grid-row:1}
  .donev .finpv{grid-column:2;grid-row:1;background:#2C2D30;padding:16px!important}
  .donev .finpv .pvwrap{box-shadow:none}
  .donev .pass .txt{left:auto;right:24px;top:28px;text-align:right}
- .donev .pass .slogan{font-size:clamp(52px,4.9vw,70px)!important;line-height:1.05}
+ .donev .pass .slogan{font-size:clamp(52px,calc(4.9 * var(--vw1)),70px)!important;line-height:1.05}
  .rally{background-position:18% 62%!important}
 }
 /* v14: 사진은 원래대로 고정, 미리보기 칸은 팔꿈치부터 */
@@ -1031,7 +1031,7 @@ select[data-c="k"]:invalid,select[data-c="k"] option[value=""]{color:#C8402F}
  .donev .pass{grid-column:1/3!important;grid-row:1}
  .rally{background-position:left 62%!important}
  .donev .finpv{grid-column:2;grid-row:1;z-index:2}
- .donev .pass .txt{left:0!important;right:auto!important;width:clamp(300px,24vw,380px);box-sizing:border-box;padding-right:24px}
+ .donev .pass .txt{left:0!important;right:auto!important;width:clamp(300px,calc(24 * var(--vw1)),380px);box-sizing:border-box;padding-right:24px}
 }
 @media (max-width:760px){
  .donev .pass{min-height:200px;padding:24px 20px!important;align-items:flex-end!important}
@@ -1045,16 +1045,16 @@ select[data-c="k"]:invalid,select[data-c="k"] option[value=""]{color:#C8402F}
  .donev{grid-template-columns:minmax(0,1fr)!important;overflow-x:hidden}
  .donev>*{min-width:0}
  .donev .finpv{padding:12px!important;min-height:0}
- .donev .finpv .pvbody{max-height:70vh}
+ .donev .finpv .pvbody{max-height:calc(70 * var(--vh1))}
  .donev .fin{padding:16px!important}
  .donev .pass{justify-content:flex-end}
 }
 /* v15 시안 */
 @media (min-width:761px){
- .donev{grid-template-columns:minmax(0,1fr) 33.3vw clamp(280px,21vw,320px)!important}
+ .donev{grid-template-columns:minmax(0,1fr) calc(33.3 * var(--vw1)) clamp(280px,calc(21 * var(--vw1)),320px)!important}
  .donev .pass{grid-column:1/3!important}
  .donev .pass .txt{width:auto!important;left:40px!important;right:auto!important;top:40px!important;text-align:left!important;padding:0!important}
- .donev .pass .slogan{font-size:clamp(44px,4.2vw,64px)!important;line-height:1.12}
+ .donev .pass .slogan{font-size:clamp(44px,calc(4.2 * var(--vw1)),64px)!important;line-height:1.12}
  .donev .finpv{grid-column:2;padding:0!important;background:#E9E6DE;border-left:6px double #FFC400}
  .donev .finpv .pvwrap{border-radius:0!important;background:transparent;box-shadow:none!important}
  .donev .finpv .pvh{background:#1D1E20;color:#fff;border:0;padding:12px 16px;font-size:14px}.donev .finpv .pvh .hint{color:#BDBDB8}
@@ -1073,8 +1073,8 @@ select[data-c="k"]:invalid,select[data-c="k"] option[value=""]{color:#C8402F}
 .fin .chk ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55}
 /* v16 시안 */
 @media (min-width:761px){
- .donev{grid-template-columns:minmax(0,1fr) minmax(0,1fr) clamp(280px,21vw,320px)!important}
- .donev .pass .txt{left:0!important;right:auto!important;width:calc((100vw - clamp(280px,21vw,320px))/2)!important;box-sizing:border-box;padding:0 32px 0 0!important;text-align:right!important;top:36px!important}
+ .donev{grid-template-columns:minmax(0,1fr) minmax(0,1fr) clamp(280px,calc(21 * var(--vw1)),320px)!important}
+ .donev .pass .txt{left:0!important;right:auto!important;width:calc((calc(100 * var(--vw1)) - clamp(280px,calc(21 * var(--vw1)),320px))/2)!important;box-sizing:border-box;padding:0 32px 0 0!important;text-align:right!important;top:36px!important}
 }
 /* v17 직접 입력 한 칸 */
 .kdesc{display:block;color:var(--mute);font-size:13px;padding:8px 2px}
@@ -1169,7 +1169,7 @@ body.qsopen{overflow:hidden}
  .pvdrag::after{content:'';position:absolute;left:5px;top:50%;width:8px;height:56px;margin-top:-28px;border-radius:5px;background:#FFC400;box-shadow:0 0 0 2px rgba(20,21,24,.6);opacity:.0;transition:opacity .15s}
  .pvdrag:hover::after,body.pvdragging .pvdrag::after{opacity:1}
  body.pvdragging{cursor:col-resize;user-select:none}
- .donev[style*="--lw"]{grid-template-columns:var(--lw) minmax(0,1fr) clamp(280px,21vw,320px)!important}
+ .donev[style*="--lw"]{grid-template-columns:var(--lw) minmax(0,1fr) clamp(280px,calc(21 * var(--vw1)),320px)!important}
  .donev[style*="--lw"] .pass .txt{width:var(--lw)!important}
 }
 @media (prefers-reduced-motion:reduce){.pvdrag::after{transition:none}}
@@ -1179,6 +1179,136 @@ body.qsopen{overflow:hidden}
 @media (max-width:760px){ .donev .finpv.open{height:auto!important;max-height:none!important;min-height:0!important} .donev .finpv.open .pvwrap{height:auto!important;max-height:none!important;overflow:visible!important;flex:none!important} }
 @media (max-width:760px){ .donev{grid-template-rows:auto max-content max-content!important;align-content:start!important} .donev .finpv.open{min-height:max-content!important} }
 
+
+/* =========================================================
+   2026-11 개선: 화면 1.2배 · 자간 · 항목 색 · 새 버튼들
+   ========================================================= */
+:root{--z:1.2;--vw1:calc(1vw / var(--z));--vh1:calc(1vh / var(--z));
+  --g-meal:#D9480F;--g-meal-t:#FFF0E6;--g-stay:#6741D9;--g-stay-t:#F1ECFF;--g-move:#1971C2;--g-move-t:#E7F2FD;--g-park:#087F5B;--g-park-t:#E3F7EF;--g-etc:#6A6F79;--g-etc-t:#F1F1EE}
+html{zoom:var(--z)}
+@media (max-width:760px){:root{--z:1.1}}
+@media print{:root{--z:1}html{zoom:1!important}}
+body{letter-spacing:-.022em}
+.page,.page *,#printArea,#printArea *{letter-spacing:normal}
+
+/* 주의 문구 */
+.caution{display:flex;align-items:center;gap:10px;padding:9px max(16px,env(safe-area-inset-right,0px)) 9px max(16px,env(safe-area-inset-left,0px));background:#FFF3C2;color:#3B2F00;border-bottom:1px solid #E9CF6A;font-size:14.5px;font-weight:700;flex:none;line-height:1.4}
+.caution .ico{width:20px;height:20px;color:#B35C00;stroke-width:2.2;vertical-align:0}
+.caution span{flex:1;min-width:0}
+.caution button{border:0;background:transparent;color:#6B5A10;font-size:20px;line-height:1;padding:2px 8px;border-radius:4px}
+.caution button:hover{background:rgba(0,0,0,.07)}
+@media (max-width:760px){.caution{font-size:13.5px;padding-top:8px;padding-bottom:8px}}
+
+/* 식대 한도 창 */
+.capbox{max-width:560px}
+.capbox .hint{font-size:14px;margin:0 0 10px}
+.caplist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.caplist li{border:1px solid var(--line);border-left:4px solid var(--g-meal);border-radius:6px;padding:10px 12px;background:var(--g-meal-t)}
+.caplist li>b{font-size:15px}
+.capcalc{display:grid;grid-template-columns:repeat(4,auto);gap:4px 14px;margin:6px 0 2px;font-size:13px;color:var(--ink-2)}
+.capcalc span{display:flex;flex-direction:column}
+.capcalc em{font-style:normal;font-weight:800;font-size:15px;color:var(--ink);font-family:var(--num)}
+.capcalc em.over{color:#C2410C}
+.caplist small{color:#9A3412;font-weight:700}
+.capq{margin:14px 0 0;font-size:16px;font-weight:800}
+.capfoot{flex-wrap:wrap}
+@media (max-width:760px){.capcalc{grid-template-columns:1fr 1fr}.capfoot .btn{flex:1 1 100%}}
+
+/* 1단계: 새로 쓰기 · 올리기 강조 */
+.ph-h{gap:12px}
+.resetbtn{border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);font-weight:700;font-size:13px;border-radius:4px;padding:4px 10px;margin-left:8px}
+.resetbtn:hover{border-color:var(--ink);color:var(--ink)}
+@keyframes rpPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,196,0,0)}40%{box-shadow:0 0 0 6px rgba(255,196,0,.75)}}
+.photo .up.pulse{animation:rpPulse .9s ease 2;border-radius:4px;background:var(--y-tint)}
+@media (prefers-reduced-motion:reduce){.photo .up.pulse{animation:none}}
+
+/* 마지막 화면: 저장 위치 줄 */
+.pathrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px dashed var(--line-2);border-radius:6px;background:var(--paper);font-size:13px}
+.pathrow>.ico{width:20px;height:20px;color:var(--ink-2)}
+.pathrow .pt{flex:1;min-width:0;display:flex;flex-direction:column}
+.pathrow .pt small{color:var(--mute);font-size:12px}
+.pathrow .pt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.pathchg{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line-2);background:var(--surface);border-radius:4px;padding:5px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+.pathchg:hover{border-color:var(--ink)}
+.pathchg .ico{width:14px;height:14px}
+
+/* 내 문서: 이름 누르면 미리보기 · 보관 공간 */
+#flRows .nm b[data-pv]{cursor:pointer;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:2px;text-underline-offset:3px}
+#flRows .nm b[data-pv]:hover{background:var(--y-tint)}
+.dpbox{width:min(900px,calc(96 * var(--vw1)))!important;height:calc(92 * var(--vh1));max-height:none!important;overflow:hidden!important;display:flex;flex-direction:column}
+.dpacts{display:flex;gap:6px;flex-wrap:wrap}
+.dpacts .ico{width:14px;height:14px}
+.dpwrap{flex:1;min-height:0;overflow:auto;background:var(--paper-2);padding:12px;margin-top:6px}
+.dpscale{transform-origin:top left}
+.dpscale .page{margin:0 0 12px}
+.usage{margin:14px 18px 8px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-size:12.5px;display:flex;flex-direction:column;gap:5px}
+.usage small{color:var(--mute)}
+.ubar{height:6px;background:var(--paper-2);border-radius:3px;overflow:hidden}.ubar i{display:block;height:100%;background:var(--y)}
+.usage .lnk{align-self:flex-start;border:0;background:none;padding:0;color:var(--ink-2);text-decoration:underline;font-size:12.5px;cursor:pointer}
+.cleanl{display:flex;flex-direction:column;gap:6px;max-height:calc(50 * var(--vh1));overflow:auto;margin-top:8px}
+.cleanl label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:6px}
+.cleanl small{display:block;color:var(--mute)}
+
+/* 항목 색: 식대 · 숙박비 · 교통비 · 주차비 */
+[data-g="meal"]{--g:var(--g-meal);--gt:var(--g-meal-t)}
+[data-g="stay"]{--g:var(--g-stay);--gt:var(--g-stay-t)}
+[data-g="move"]{--g:var(--g-move);--gt:var(--g-move-t)}
+[data-g="park"]{--g:var(--g-park);--gt:var(--g-park-t)}
+[data-g="etc"]{--g:var(--g-etc);--gt:var(--g-etc-t)}
+[data-g="proof"]{--g:#A9AAA3;--gt:#F4F3EF}
+.gdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g);margin-right:6px;vertical-align:0}
+#editor table.rows tbody tr[data-g]{box-shadow:inset 4px 0 0 var(--g)}
+#editor table.rows tbody tr[data-g] select[data-c="k"]{border-color:var(--g);background-color:var(--gt);color:var(--g);font-weight:800}
+
+/* 출장 영수증 일자별 내역 — 크게, 색으로 구분 */
+.tl{width:300px}
+.photo.has-tl .strip{padding-left:314px}
+.tl .tday{margin-bottom:16px}
+.tl .dh{font-size:16px;padding-bottom:7px}
+.tl .dh small{font-size:14px}
+.te{grid-template-columns:52px 16px minmax(0,1fr) auto;gap:6px;padding:9px 6px 9px 2px;font-size:15px;border-radius:4px}
+.te::before{left:62px}
+.te .tm{font-size:14.5px}
+.te .dot{width:14px;height:14px;border:0;background:var(--g,#fff);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--g,var(--ink))}
+.te .lb{font-weight:800;color:var(--g,var(--ink))}
+.te .am{font-size:15px;font-weight:700}
+.te[data-g]:hover{background:var(--gt)}
+.te.on{background:var(--gt,var(--y-tint))!important;box-shadow:inset 3px 0 0 var(--g)}
+.te.pf .lb{color:var(--mute);font-weight:600}
+.tl .sum{font-size:15px}
+.tl .sum div{padding:3px 0;align-items:center}
+.tl .sum div[data-g] span{font-weight:700;color:var(--g)}
+.tl .sum .tot{font-size:16px}
+.rg[data-g] .tg{background:var(--gt);color:var(--g);font-weight:800;box-shadow:inset 0 0 0 1.5px var(--g)}
+@media (max-width:760px){.tl{width:auto}.photo.has-tl .strip{padding-left:0}}
+
+/* 1·2단계: 사진 칸 ↔ 작성 칸 크기 조절 */
+.form{position:relative}
+.fwdrag{position:absolute;left:-7px;top:0;bottom:0;width:14px;cursor:col-resize;z-index:6;touch-action:none}
+.fwdrag::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:4px;background:transparent;transition:background .15s}
+.fwdrag::after{content:"";position:absolute;left:2px;top:50%;width:10px;height:44px;margin-top:-22px;border-radius:5px;background:var(--y);box-shadow:0 0 0 2px #1D1E20;opacity:.9}
+.fwdrag:hover::before,body.fwdragging .fwdrag::before{background:var(--y)}
+body.fwdragging{cursor:col-resize;user-select:none}
+body.fwdragging *{pointer-events:none}
+@media (min-width:761px){#vEdit.on.fwset{grid-template-columns:minmax(0,1fr) var(--fw)!important}}
+@media (max-width:760px){.fwdrag{display:none}}
+
+/* 마지막 화면 버튼 칸: 1.2배에서도 잘리지 않게 */
+@media (min-width:761px){
+ .donev{grid-template-columns:minmax(0,1fr) minmax(0,1fr) clamp(300px,calc(25 * var(--vw1)),360px)!important}
+ .donev .pass .txt{width:calc((calc(100 * var(--vw1)) - clamp(300px,calc(25 * var(--vw1)),360px))/2)!important}
+}
+.fin .bigacts,.fin .bigacts>*{min-width:0}
+.fin .ba>*{min-width:0}
+.fin .ba small{overflow-wrap:anywhere;word-break:keep-all}
+
+/* 영수증 모아 보기: 칸이 좁아지면 줄 수를 알아서 */
+.stage.grid .rgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.rg .cap{flex-wrap:wrap;row-gap:4px}
+.rg .tg,.rg .am{white-space:nowrap}
+.totbar .lb{white-space:nowrap}
+.totbar small{min-width:0}
+.stage.grid .rgrid{grid-auto-rows:minmax(170px,1fr);height:auto;min-height:100%}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1278,10 +1408,12 @@ body.qsopen{overflow:hidden}
       <button class="ba" data-done="docs" type="button"><span class="bi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><b>내 문서</b><small>저장한 서류 보기</small></button>
     </div>
     <div class="bigacts pc">
-      <button class="ba p" data-done="saveprint" type="button"><span class="bi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span><b>저장하고 인쇄</b><small>저장한 파일을 열어 인쇄해요</small></button>
-      <button class="ba" data-done="save" type="button"><span class="bi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><b id="saveLbl">저장하기</b><small id="saveSub">정해 둔 폴더에 저장</small></button>
+      <button class="ba p" data-done="printonly" type="button"><span class="bi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span><b>인쇄하기</b><small>바로 인쇄 · 내 문서에 자동 보관</small></button>
+      <button class="ba" data-done="saveprint" type="button"><span class="bi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/><path d="M6 3h3"/></svg></span><b>저장하고 인쇄</b><small id="spSub">내 PC에 저장한 뒤 바로 인쇄해요</small></button>
+      <button class="ba" data-done="save" type="button"><span class="bi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><b id="saveLbl">저장하기</b><small id="saveSub">내 PC 저장 폴더에 저장해요</small></button>
       <button class="ba" data-done="edit" type="button"><span class="bi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><b>다시 고치기</b><small>작성 화면으로</small></button>
-      <button class="ba" data-done="docs" type="button"><span class="bi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><b>내 문서</b><small id="donePath">저장한 서류 보기</small></button>
+      <button class="ba" data-done="docs" type="button"><span class="bi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><b>내 문서</b><small id="donePath">이전 작성 서류 보기</small></button>
+      <div class="pathrow" id="pathRow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span class="pt"><small>PC 저장 위치</small><b id="pathName">아직 안 골랐어요</b></span><button type="button" class="pathchg" id="pathChg" title="저장 위치 바꾸기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>바꾸기</button></div>
     </div>
     <details class="svset"><summary>저장 설정 <span id="svSum"></span></summary>
       <label class="tog"><span>한글이 없을 때: PDF로 저장<small class="tsub">적요는 두 줄까지만 들어가요</small></span><span class="swg"><small id="pdfTogTxt">꺼짐</small><input type="checkbox" id="pdfTog" class="swi"></span></label>
@@ -1298,7 +1430,7 @@ body.qsopen{overflow:hidden}
 <div class="modal" id="mConfirm" hidden></div>
 
 <!-- 폰에서 온 영수증 -->
-<div class="modal" id="mInbox"><div class="mbox" style="width:min(760px,94vw)">
+<div class="modal" id="mInbox"><div class="mbox" style="width:min(760px,calc(94 * var(--vw1)))">
   <div class="mhead"><b>폰에서 찍은 영수증</b><button class="btn sm" data-close type="button">닫기</button></div>
   <div class="hint" id="inboxHint"></div>
   <div class="inbox" id="inboxList"></div>
@@ -1372,12 +1504,12 @@ const STAMP = '\u{F012B}';
 const TYPES = {bill:'비용청구서', trip:'출장보고서', gian:'기안서(내부결재)'};
 const BILL_MAX = 9;
 const TRIP_CATS = ['식대','숙박비','교통비'];
-const TRIP_UI=['교통비','유류비','숙박비','조식','중식','석식','직접 입력'];
+const TRIP_UI=['교통비','주차비','유류비','숙박비','조식','중식','석식','직접 입력'];
 const MEALS=['조식','중식','석식'];
 function itemK(r){ if(r.k!=null) return r.k; return r.cat==='식대'?'중식':r.cat; }
-function catOfK(k,label){ return MEALS.includes(k)?'식대':k==='유류비'?'교통비':k==='직접 입력'?guessCat(label||''):k; }
+function catOfK(k,label){ return MEALS.includes(k)?'식대':(k==='유류비'||k==='주차비')?'교통비':k==='직접 입력'?guessCat(label||''):k; }
 function mealByTime(t){ if(t==null) return ''; return t<10.5?'조식':t<16?'중식':'석식'; }
-function outDesc(r){ const k=itemK(r); if(k==='유류비'){ const t=(r.desc||'').trim(); return t?(/유류|주유/.test(t)?t:'유류비 · '+t):'유류비'; } if(k==='직접 입력'){ const l=(r.label||'').trim(); return [l,(r.desc||'').trim()].filter(Boolean).join(' · '); } if(MEALS.includes(k)) return (r.desc||'').trim()||k; return r.desc; }
+function outDesc(r){ const k=itemK(r); if(k==='주차비'){ const t=(r.desc||'').trim(); return t?(/주차/.test(t)?t:'주차비 · '+t):'주차비'; } if(k==='유류비'){ const t=(r.desc||'').trim(); return t?(/유류|주유/.test(t)?t:'유류비 · '+t):'유류비'; } if(k==='직접 입력'){ const l=(r.label||'').trim(), t=(r.desc||'').trim(); if(!l||!t||l===t||t.includes(l)) return t||l; if(l.includes(t)) return l; return l+' · '+t; } if(MEALS.includes(k)) return (r.desc||'').trim()||k; return r.desc; }
 function kSum(d,k){ return tripItems(d).filter(r=>itemK(r)===k).reduce((a,r)=>a+num(r.amount),0); }
 
 /* ---------------- 상태 ---------------- */
@@ -1565,7 +1697,7 @@ function renderEditor(){
       <table class="rows"><thead><tr><th></th><th style="width:92px">항목 <button type="button" class="qtip" data-act="qtip" aria-label="조식·중식·석식 나누는 기준">?</button></th><th>내역</th><th style="width:96px">금액(원)</th><th style="width:150px">인원 · 비고</th><th style="width:26px"></th></tr></thead><tbody>
       ${d.items.map((r,i)=>`<tr><td class="n">${i+1}</td>
         <td><select data-i="${i}" data-c="k"><option value="" ${itemK(r)===''?'selected':''} disabled>항목 고르기</option>${TRIP_UI.map(c=>`<option ${c===itemK(r)?'selected':''}>${c}</option>`).join('')}</select>${itemK(r)==='직접 입력'?`<input type="text" class="klabel" data-i="${i}" data-c="label" value="${esc(r.label||'')}" placeholder="무엇에 썼나요? 예: 주차비(서울역)">`:''}</td>
-        <td>${itemK(r)==='직접 입력'&&!(r.desc||'').trim()?'<span class="kdesc">왼쪽에 쓴 내용이 내역으로 들어가요</span>':`<input type="text" class="${r.auto&&r.auto.desc?'auto':''}" data-i="${i}" data-c="desc" value="${esc(r.desc)}" placeholder="${itemK(r)==='교통비'?'예: 오송역→서울역 (KTX)':itemK(r)==='유류비'?'예: 서울→세종 왕복 주유':itemK(r)==='숙박비'?'예: 아산 ○○모텔 1박':MEALS.includes(itemK(r))?'예: '+itemK(r)+' (김밥천국)':'예: 내역'}">`}</td>
+        <td>${itemK(r)==='직접 입력'&&!(r.desc||'').trim()?'<span class="kdesc">왼쪽에 쓴 내용이 내역으로 들어가요</span>':`<input type="text" class="${r.auto&&r.auto.desc?'auto':''}" data-i="${i}" data-c="desc" value="${esc(r.desc)}" placeholder="${itemK(r)==='교통비'?'예: 오송역→서울역 (KTX)':itemK(r)==='주차비'?'예: 서울역 주차장':itemK(r)==='유류비'?'예: 서울→세종 왕복 주유':itemK(r)==='숙박비'?'예: 아산 ○○모텔 1박':MEALS.includes(itemK(r))?'예: '+itemK(r)+' (김밥천국)':'예: 내역'}">`}</td>
         <td><input type="text" class="amt ${r.auto&&r.auto.amount?'auto':''}" inputmode="numeric" data-i="${i}" data-c="amount" value="${esc(r.amount?won(num(r.amount)):'')}"></td>
         <td><div class="ppl">${needsPeople(r,'trip')?`<input type="number" min="0" data-i="${i}" data-c="people" value="${esc(r.people||'')}" placeholder="인원"><span>인</span>`:''}<input type="text" data-i="${i}" data-c="memo" value="${esc(r.memo)}" placeholder="비고"></div></td>
         <td><button class="rowdel" data-delitem="${i}" title="줄 삭제">×</button></td></tr>`).join('')}
@@ -1732,7 +1864,7 @@ async function addImages(files){
   }else if(d.type==='trip'){
     d.receipts.push(...recs); sortReceipts(d);
     if(ok) recs.filter(rc=>rc.kind!=='견적서'&&rc.kind!=='증빙자료').forEach(rc=>{ const r=rc.ocr; if(!r){ miss++; return; } const g=guessDesc(r,'trip');
-      const kk=g.cat==='식대'?mealByTime(r.time):(g.cat==='교통비'&&/주유|유류|휘발유|경유|LPG|충전소|오일|GS칼텍스|SK에너지|S-OIL|에쓰오일|현대오일뱅크/i.test(r.text||''))?'유류비':g.cat; const row={cat:kk===''?'':g.cat,k:kk,_kAuto:MEALS.includes(kk),rcid:rc.id||(rc.id=uid()),desc:MEALS.includes(kk)?kk:'',amount:r.amount?String(r.amount):'',memo:'',people:'',auto:{...(r.amount?{amount:1}:{})}};
+      const kk=g.cat==='식대'?mealByTime(r.time):(g.cat==='교통비'&&/주차/.test(r.text||'')&&!/주유|휘발유|경유/.test(r.text||''))?'주차비':(g.cat==='교통비'&&/주유|유류|휘발유|경유|LPG|충전소|오일|GS칼텍스|SK에너지|S-OIL|에쓰오일|현대오일뱅크/i.test(r.text||''))?'유류비':g.cat; const row={cat:kk===''?'':g.cat,k:kk,_kAuto:MEALS.includes(kk),rcid:rc.id||(rc.id=uid()),desc:MEALS.includes(kk)?kk:'',amount:r.amount?String(r.amount):'',memo:'',people:'',auto:{...(r.amount?{amount:1}:{})}};
       const bi=d.items.findIndex(x=>!x.desc&&!String(x.amount).trim()&&!x.memo&&!x.people); if(bi>=0) d.items[bi]=row; else d.items.push(row);
       if(r.date&&(!d.start||r.date<d.start)) d.start=r.date; if(r.date&&d.start&&r.date>d.start&&(!d.end||r.date>d.end)) d.end=r.date;
       if(!r.amount||!r.date) miss++; });
@@ -1882,10 +2014,43 @@ $('#setOk').onclick=()=>{ if(($('#sTg').value.trim())!==(settings.tg||'')) setti
 
 /* ---------------- 미리보기: 실제 한글 양식 구조 그대로 그리기 ---------------- */
 const CACHE={};
+/* 출력 문서 글꼴 통일: 맑은 고딕, 위 칸 11.5pt · 표 10.5pt, 자간 -5% */
+const OUT_FONT='맑은 고딕', OUT_TOP=1150, OUT_BODY=1050, OUT_SP=-5;
+const OUTCP={};
+function addOutFont(xml,k){
+  const x=new DOMParser().parseFromString(xml,'application/xml'); if(x.getElementsByTagName('parsererror').length) return xml;
+  const all=n=>[...x.getElementsByTagName('*')].filter(e=>e.localName===n);
+  const LANG={HANGUL:'hangul',LATIN:'latin',HANJA:'hanja',JAPANESE:'japanese',OTHER:'other',SYMBOL:'symbol',USER:'user'};
+  const ref={};
+  all('fontface').forEach(ff=>{ const key=LANG[ff.getAttribute('lang')]; if(!key) return; const fs=kids(ff,'font');
+    let f=fs.find(e=>e.getAttribute('face')===OUT_FONT);
+    if(!f){ const base=fs.find(e=>/고딕|굴림|돋움/.test(e.getAttribute('face')))||fs[0]; if(!base) return; f=base.cloneNode(true);
+      f.setAttribute('id',String(Math.max(-1,...fs.map(e=>+e.getAttribute('id')))+1)); f.setAttribute('face',OUT_FONT); f.setAttribute('type','TTF'); f.setAttribute('isEmbedded','0');
+      kids(f).filter(c=>c.localName==='substFont').forEach(c=>f.removeChild(c)); ff.appendChild(f); ff.setAttribute('fontCnt',String(kids(ff,'font').length)); }
+    ref[key]=f.getAttribute('id'); });
+  const cps=all('charPr'); const box=all('charProperties')[0]; if(!box||!cps.length) return xml;
+  const base=cps.find(c=>!kid(c,'bold')&&+c.getAttribute('height')>=1000)||cps[0];
+  let next=Math.max(...cps.map(c=>+c.getAttribute('id')))+1; const ids={};
+  [['top',OUT_TOP],['body',OUT_BODY]].forEach(([nm,h])=>{ const c=base.cloneNode(true); c.setAttribute('id',String(next)); ids[nm]=String(next++); c.setAttribute('height',String(h)); c.setAttribute('textColor','#000000');
+    kids(c).filter(e=>/^(bold|italic|emboss|engrave|outline|shadow|supscript|subscript|strikeout)$/.test(e.localName)).forEach(e=>c.removeChild(e));
+    const ul=kid(c,'underline'); if(ul) ul.setAttribute('type','NONE');
+    const fr=kid(c,'fontRef'); if(fr) Object.entries(ref).forEach(([a,v])=>fr.setAttribute(a,v));
+    const sp=kid(c,'spacing'); if(sp) Object.values(LANG).forEach(a=>sp.setAttribute(a,String(OUT_SP)));
+    const ra=kid(c,'ratio'); if(ra) Object.values(LANG).forEach(a=>ra.setAttribute(a,'100'));
+    const rs=kid(c,'relSz'); if(rs) Object.values(LANG).forEach(a=>rs.setAttribute(a,'100'));
+    box.appendChild(c); });
+  box.setAttribute('itemCnt',String(kids(box,'charPr').length));
+  OUTCP[k]=ids;
+  let out=new XMLSerializer().serializeToString(x); if(!out.startsWith('<?xml')) out='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'+out; return out;
+}
+const OUT_TOPCELLS={bill:['2,1','3,1','4,1','18,1','19,2','19,7'],gian:['2,1','3,1','4,1','9,1','10,2','10,6'],trip:['3,1','4,1','5,1','16,0','17,0']};
+function cpFor(type,key){ const o=OUTCP[type]; if(!o) return null; return (OUT_TOPCELLS[type]||[]).includes(key)?o.top:o.body; }
 async function preload(){
   for(const k of Object.keys(TPL.templates)){
     const z=await JSZip.loadAsync(b64bytes(TPL.templates[k]));
-    CACHE[k]={zip:z, sec:await z.file('Contents/section0.xml').async('string'), head:parseHead(await z.file('Contents/header.xml').async('string'))};
+    let hx=await z.file('Contents/header.xml').async('string');
+    try{ hx=addOutFont(hx,k); z.file('Contents/header.xml',hx); }catch(e){ console.error('글꼴 추가 실패',e); }
+    CACHE[k]={zip:z, sec:await z.file('Contents/section0.xml').async('string'), head:parseHead(hx)};
     CACHE[k].np=kids(new DOMParser().parseFromString(CACHE[k].sec,'application/xml').documentElement,'p').length;
   }
 }
@@ -2066,14 +2231,14 @@ function cellValues(d){
   }
   return V;
 }
-function setCell(xdoc, tc, val, proto){
+function setCell(xdoc, tc, val, proto, cpo){
   const arr=Array.isArray(val)?(val.length?val:['']):[String(val??'')];
   const sub=[...tc.childNodes].find(n=>n.localName==='subList');
   const ps=[...sub.childNodes].filter(n=>n.localName==='p');
   let first=ps[0];
   if(proto){ const psub=[...proto.childNodes].find(n=>n.localName==='subList'); first=[...psub.childNodes].find(n=>n.localName==='p')||first; }
   const run0=[...first.childNodes].find(n=>n.localName==='run');
-  const charPr=run0?run0.getAttribute('charPrIDRef'):'0';
+  const charPr=cpo||(run0?run0.getAttribute('charPrIDRef'):'0');
   ps.forEach(p=>sub.removeChild(p));
   arr.forEach((line,i)=>{
     const p=first.cloneNode(false);
@@ -2180,7 +2345,7 @@ function fillSection(d){
   const map={}; tcs.forEach(tc=>{ const a=[...tc.childNodes].find(n=>n.localName==='cellAddr'); map[a.getAttribute('rowAddr')+','+a.getAttribute('colAddr')]=tc; });
   const V=cellValues(d);
   const proto={}; if(d.type==='bill'){ for(let R=8;R<7+BILL_MAX;R++) [0,1,3,9].forEach(c=>proto[`${R},${c}`]=map[`7,${c}`]); }
-  for(const [k,v] of Object.entries(V)){ if(map[k]) setCell(xdoc,map[k],v,proto[k]); }
+  for(const [k,v] of Object.entries(V)){ if(map[k]) setCell(xdoc,map[k],v,proto[k],cpFor(d.type,k)); }
   if(d.type==='bill'&&CACHE.bill&&CACHE.bill.head){ const PP=CACHE.bill.head.pp; const cen=Object.keys(PP).filter(k=>PP[k].align==='CENTER');
     for(let R=7;R<7+BILL_MAX;R++){ const tc=map[`${R},0`]; if(!tc) continue; const sub=[...tc.childNodes].find(n=>n.localName==='subList'); if(!sub) continue;
       [...sub.childNodes].filter(n=>n.localName==='p').forEach(pp=>{ const o=PP[pp.getAttribute('paraPrIDRef')]; if(!o||o.align==='CENTER') return; const id=cen.find(k=>PP[k].ls===o.ls)||cen[0]; if(id!=null) pp.setAttribute('paraPrIDRef',id); }); } }
@@ -2447,7 +2612,7 @@ function renderRoad(){
 }
 let stageAll=true;
 function rcItem(d,r){ return (d.items||[]).find(x=>x.rcid&&x.rcid===r.id); }
-function rcLabel(d,r){ if(r.kind==='증빙자료') return '증빙자료'; if(d.type==='trip'){ const it=rcItem(d,r); if(it) return itemK(it)==='직접 입력'?(it.label||'기타'):(itemK(it)||'항목 고르기'); const o=r.ocr||{}; const g=o.text?guessCat(o.text):''; if(g==='교통비'&&/주유|유류|휘발유|경유|LPG|충전소/i.test(o.text||'')) return '유류비'; return g==='식대'?(mealByTime(o.time)||'항목 고르기'):(g||'영수증'); } return r.kind||'영수증'; }
+function rcLabel(d,r){ if(r.kind==='증빙자료') return '증빙자료'; if(d.type==='trip'){ const it=rcItem(d,r); if(it) return itemK(it)==='직접 입력'?(it.label||'기타'):(itemK(it)||'항목 고르기'); const o=r.ocr||{}; const g=o.text?guessCat(o.text):''; if(g==='교통비'&&/주차/.test(o.text||'')&&!/주유|휘발유|경유/.test(o.text||'')) return '주차비'; if(g==='교통비'&&/주유|유류|휘발유|경유|LPG|충전소/i.test(o.text||'')) return '유류비'; return g==='식대'?(mealByTime(o.time)||'항목 고르기'):(g||'영수증'); } return r.kind||'영수증'; }
 function callsOf(d,r){ if(r.kind==='증빙자료') return '<span class="call proof">증빙자료 · 금액 입력 안 함</span>'; if(d.type==='gian'||r.kind==='견적서'||r.kind==='거래명세서') return `<span class="call">${esc(r.kind||'첨부')}</span>`;
   const o=r.ocr||{}; return [o.date?`<span class="call">날짜 ${esc(fmtMD(o.date))}${o.hm?' '+o.hm:''}</span>`:`<span class="call no">날짜 못 읽음</span>`, o.amount?`<span class="call">금액 ${won(o.amount)}</span>`:`<span class="call no">금액 못 읽음</span>`].join(''); }
 function renderStage(){
@@ -2545,7 +2710,7 @@ $('#dateTog').onchange=e=>{ ui.datePrefix=e.target.checked; saveUi(); renderRule
 /* ---------------- 저장 폴더 (이 PC) ---------------- */
 const IDB={ db:null, open(){ return this.db||(this.db=new Promise((res,rej)=>{ const r=indexedDB.open('rp',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); })); },
   async get(k){ const db=await this.open(); return new Promise(res=>{ const q=db.transaction('kv').objectStore('kv').get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>res(null); }); },
-  async set(k,v){ const db=await this.open(); return new Promise(res=>{ const t=db.transaction('kv','readwrite'); t.objectStore('kv').put(v,k); t.oncomplete=res; t.onerror=res; }); } };
+  async set(k,v){ const db=await this.open(); return new Promise(res=>{ let t; try{ t=db.transaction('kv','readwrite'); t.objectStore('kv').put(v,k); }catch(e){ IDB.lastErr=e; return res(false); } t.oncomplete=()=>res(true); t.onerror=t.onabort=()=>{ IDB.lastErr=t.error; res(false); }; }); } };
 let rootDir=null;
 const canPick=()=>'showDirectoryPicker' in window;
 async function loadRoot(){ try{ rootDir=await IDB.get('root'); }catch(e){ rootDir=null; } renderRootName(); }
@@ -2622,7 +2787,7 @@ $('#btnDown').onclick=async()=>{
     text:[docLabel(d),d.title,d.note,d.place,d.detail,...(d.rows||[]).map(r=>r.desc+' '+r.memo),...(d.items||[]).map(r=>r.desc+' '+r.memo),won(totalOf(d))].join(' '),nrc:d.receipts.length});
   saveSaved(); d.savedAt=today(); saveDraft();
   $('#mConfirm').classList.remove('on'); showDone(d,where,parts);
-  if(window._printAfter){ window._printAfter=false; printGuide(where,base+({hwpx:'.hwpx',pdf:'.pdf'}[ui.fmt]||'.hwpx')); }
+  if(window._printAfter){ window._printAfter=false; toast(`${where}에 저장했어요. 인쇄 창을 열어요`); setTimeout(()=>doPrint([d]),300); }
 };
 function printGuide(where,name){ let m=document.getElementById('mPG'); if(!m){ m=document.createElement('div'); m.className='modal'; m.id='mPG'; document.body.appendChild(m); }
   const dl=/다운로드/.test(where);
@@ -2796,7 +2961,7 @@ $('#mSend').onclick=()=>{ _mSend(); const E=check(curDoc()||{}).E||[]; $('#mDriv
 
 /* ---------------- 영수증 사진 보관 (새로고침해도 유지) ---------------- */
 const _saveDraft=saveDraft; let rcTimer=null;
-let rcSig=''; saveDraft=function(){ _saveDraft(); const sig=docs.map(d=>d.id+':'+d.receipts.map(r=>(r.id||r.name)+(r.kind||'')).join(',')).join('|'); if(sig===rcSig) return; clearTimeout(rcTimer); rcTimer=setTimeout(async()=>{ rcSig=sig; try{ const map={}; docs.forEach(d=>{ if(d.receipts.length) map[d.id]=d.receipts.map(r=>({blob:r.blob,name:r.name,w:r.w,h:r.h,kind:r.kind,ocr:r.ocr||null,pdfText:r.pdfText||null,id:r.id,seq:r.seq,pblob:r.pblob||null,pw:r.pw,ph:r.ph})); }); await IDB.set('rcpt',map); }catch(e){ console.error(e); } },400); };
+let rcSig=''; saveDraft=function(){ _saveDraft(); const sig=docs.map(d=>d.id+':'+d.receipts.map(r=>(r.id||r.name)+(r.kind||'')).join(',')).join('|'); if(sig===rcSig) return; clearTimeout(rcTimer); rcTimer=setTimeout(async()=>{ rcSig=sig; try{ const map={}; docs.forEach(d=>{ if(d.receipts.length) map[d.id]=d.receipts.map(r=>({blob:r.blob,name:r.name,w:r.w,h:r.h,kind:r.kind,ocr:r.ocr||null,pdfText:r.pdfText||null,id:r.id,seq:r.seq,pblob:r.pblob||null,pw:r.pw,ph:r.ph})); }); const ok=await IDB.set('rcpt',map); if(ok===false) onStoreFull(); }catch(e){ console.error(e); } },400); };
 async function restoreRc(){ try{ const map=await IDB.get('rcpt')||{}; let n=0; docs.forEach(d=>{ if(!d.receipts.length&&map[d.id]){ d.receipts=map[d.id].map(r=>Object.assign({},r,{url:URL.createObjectURL(r.blob)},r.pblob?{purl:URL.createObjectURL(r.pblob)}:{})); n++; } }); if(n) refresh(); }catch(e){ console.error(e); } }
 
 
@@ -3016,7 +3181,7 @@ function showGuide(){ if(store.get('rp_guide')) return; const g=document.createE
   g.innerHTML=`<div class="mbox"><h3>영수증 하이패스, 이렇게 써요</h3><ol class="gsteps">
   <li><b>영수증 올리기</b><span>사진이나 PDF를 끌어다 놓거나, 폰으로 찍어요. 여러 장을 한꺼번에 올려도 돼요.</span></li>
   <li><b>노란 칸 확인</b><span>날짜와 금액은 자동으로 들어가요. 영수증 사진의 <mark>형광펜</mark> 부분과 맞는지 확인해요.</span></li>
-  <li><b>저장</b><span>'적요 쓰고 저장 단계로'를 눌러 한글 파일로 저장해요.</span></li></ol>
+  <li><b>인쇄·저장</b><span>'작성 완료'를 누르고 <b>인쇄하기</b>·<b>저장하고 인쇄</b>·<b>저장하기</b> 중에 골라요. 어느 것을 눌러도 내 문서에 보관돼요.</span></li></ol>
   <div class="mfoot"><button class="btn" type="button" id="guideHelp">자주 묻는 질문</button><button class="btn pri" type="button" id="guideOk">시작하기</button></div></div>`;
   const ms=document.getElementById('mSet'); const hadSet=ms&&ms.classList.contains('on'); if(hadSet) ms.classList.remove('on');
   document.body.appendChild(g); g.querySelector('#guideHelp').onclick=()=>{ store.set('rp_guide',1); g.remove(); if(hadSet) ms.classList.add('on'); openHelp('f'); }; g.querySelector('#guideOk').onclick=()=>{ store.set('rp_guide',1); g.remove(); if(hadSet) ms.classList.add('on'); }; }
@@ -3079,11 +3244,11 @@ async function phoneSaveHwp(){ const d=curDoc(); if(!d) return; if(check(d).E.le
 $('#mSaveFile').onclick=phoneSaveHwp;
 
 /* ---------------- 도움말 ---------------- */
-const HELP_G=[["① 바로가기 만들기 (처음 한 번)", ["<b>PC</b>: 크롬이나 엣지로 열고 → 오른쪽 위 <b>바탕화면에 바로가기 만들기</b>", "<b>폰</b>: 링크를 <b>크롬</b>으로 열고 → <b>홈 화면에 바로가기 추가</b>", "다음부터는 <b>영수증패스</b> 아이콘으로 열기"]], ["② 서류 만들기", ["<b>＋</b> 누르고 서류 종류 고르기", "영수증 <b>사진 찍기</b> (여러 장 OK)", "날짜·금액이 <b>노란 형광펜</b>과 맞는지 확인", "<b>제목</b> 쓰고 → <b>저장하고 인쇄</b>"]], ["③ 폰 ↔ PC 연동", ["폰에서 찍고 → <b>작성 완료 → PC로 보내기</b>", "서류는 PC에서 쓰려면 → 폰 첫 화면 <b>영수증만 보낼래요!</b>", "PC에서 <b>폰에서 찍은 영수증</b> 누르면 이어서 쓰기", "처음 한 번만 <b>구글 로그인</b>"]], ["④ 사진 잘 찍기", ["영수증 <b>펴서, 밝은 곳에서, 한 장씩</b>", "\"못 읽었어요\"가 뜨면 → 다시 찍거나 직접 입력"]], ["⑤ 꼭 기억!", ["자동으로 읽은 숫자는 <b>틀릴 수 있어요. 저장 전에 꼭 확인!</b>", "사진과 서류는 <b>내 폰·PC와 내 구글 드라이브에만</b> 저장돼요."]]], HELP_F=[["🔒 안심하고 쓰기", [["내 영수증이 다른 사람에게 보이나요?", "아니요. <b>내 폰·PC와 내 구글 드라이브에만</b> 저장돼요. 만든 사람도 볼 수 없어요."], ["구글 로그인하면 내 드라이브를 다 보나요?", "아니요. 영수증 하이패스가 만든 파일만 다룰 수 있어요."], ["카드번호가 찍힌 영수증도 괜찮나요?", "괜찮아요. 사진은 밖으로 나가지 않고, 카드번호는 금액으로 읽지 않아요."]]], ["📲 처음 시작하기", [["꼭 설치해야 하나요?", "아니요. 링크만 열어도 쓸 수 있어요. 바로가기를 만들면 다음에 열기 편해요."], ["비용이 드나요?", "아니요. 무료예요."], ["인터넷이 안 돼도 쓸 수 있나요?", "한 번 열어 둔 뒤에는 작성과 저장이 돼요. PC로 보내기는 인터넷이 필요해요."], ["기안자 이름이나 계좌를 바꾸고 싶어요.", "오른쪽 위 <b>기안자 → 변경</b>을 눌러요."]]], ["📷 영수증 올리기", [["\"못 읽었어요\"가 떠요.", "영수증을 펴서 밝은 곳에서 다시 찍거나 직접 입력해 주세요."], ["영수증을 잘못 올렸어요.", "사진 오른쪽 위 <b>×</b>를 누르면 빠져요. 실수로 뺐으면 <b>되돌리기</b>를 누르세요."], ["증빙 사진도 올려야 해요.", "그냥 올리면 돼요. <b>증빙자료</b>로 붙고, 금액에는 들어가지 않아요."], ["영수증 두 장을 한 번에 찍었어요.", "자동으로 나눠 읽어요. 겹쳐 있으면 못 나누니 한 장씩 찍어 주세요."]]], ["📝 서류 만들기·저장·출력", [["날짜나 금액이 틀리게 들어갔어요.", "그 칸을 눌러 직접 고칠 수 있어요. 영수증 사진의 노란 형광펜과 비교해 보세요."], ["출장보고서 식대는 어떻게 나눠요?", "영수증 시간을 보고 <b>조식·중식·석식</b>을 임의로 골라 둬요. 사정에 맞게 목록에서 바꿔 주세요. 시간을 못 읽으면 비워 둬요."], ["비용청구서 한 장에 몇 건까지 들어가요?", "<b>9건</b>까지예요. 넘으면 <b>나눠서 새 문서로</b>를 눌러요."], ["계좌를 서류마다 다르게 할 수 있나요?", "네. 서류의 <b>지급계좌</b> 칸에서 골라요. 등록 안 한 계좌는 <b>직접 입력</b>을 눌러요."], ["출력하면 영수증과 증빙 사진도 같이 나와요?", "네. 서류 다음 쪽에 영수증과 증빙 사진이 붙어서 함께 출력돼요. 따로 인쇄할 필요 없어요."], ["인쇄는 어떻게 해요?", "<b>저장하고 인쇄</b>를 누르면 한글 파일이 저장돼요. <b>저장한 폴더</b>(또는 크롬 오른쪽 위 다운로드 표시)에서 그 파일을 열어 인쇄해 주세요."], ["저장한 파일이 안 열려요.", "한글 파일(.hwpx)은 <b>한글 2014 이후 버전</b>에서 열려요. 옛 한글이거나 한글이 없으면 이렇게 해 보세요.<br>· <b>네이버 웨일</b>을 열고 파일을 창에 끌어다 놓기<br>· 한컴 홈페이지에서 무료 <b>한컴오피스 뷰어</b> 받기<br>· 그래도 안 되면 <b>저장 설정 → 한글이 없을 때: PDF로 저장</b>"], ["PDF로 저장하면 뭐가 달라요?", "내용은 같아요. 다만 칸이 늘어나지 않아서 <b>적요는 두 줄까지만</b> 들어가요. 적요가 길면 한글 파일로 저장해 주세요."], [".hwp 파일로 저장할 수 있나요?", "영수증 하이패스는 한글 파일(.hwpx)로 저장해요. .hwp가 꼭 필요하면 한글에서 연 뒤 [다른 이름으로 저장] → [한글 문서(*.hwp)]를 골라 주세요."], ["서류를 여러 개 동시에 써도 되나요?", "네. 위쪽 <b>＋</b>로 탭을 여러 개 열 수 있어요. 색으로 종류가 구분돼요."], ["저장한 서류는 어디 있나요?", "<b>내 문서</b>에서 월별·종류별로 찾을 수 있어요. 제목이나 금액으로 검색도 돼요."], ["저장한 서류를 고치고 싶어요.", "<b>내 문서</b>에서 서류 옆 연필 모양을 누르면 다시 열려요."]]], ["🔄 폰 ↔ PC 연동", [["폰에서 찍은 게 PC에 안 떠요.", "폰과 PC가 <b>같은 구글 계정</b>으로 로그인했는지 확인해 주세요."], ["텔레그램으로 뭐가 보내져요?", "<b>영수증 사진</b>이 보내져요. 서류는 <b>PC로 보내기</b>를 눌러 PC에서 저장해 주세요."], ["서류는 PC에서 쓰고 싶어요.", "폰 첫 화면 <b>영수증만 보낼래요!</b>를 누르고 찍어서 보내면, PC의 <b>폰에서 찍은 영수증</b>에 떠요."], ["텔레그램으로 보내기가 안 눌려요.", "카톡이나 텔레그램 안에서 열었을 수 있어요. <b>영수증패스 아이콘</b>이나 <b>크롬</b>으로 열어 주세요."]]], ["🛠 문제가 생겼을 때", [["화면이 예전 그대로예요.", "<b>새 버전이 있어요</b> 알림을 누르거나, 바로가기를 껐다 다시 열어 주세요."], ["쓰던 서류가 사라졌어요.", "저장 전 서류는 그 폰이나 PC에만 남아요. 다른 기기로 옮기려면 <b>PC로 보내기</b>를 써 주세요."], ["그래도 안 되면?", "조혜진 국장에게 물어보세요. 답변 비용은 커피 한 잔~ 영수증은 안 끊어 드려요! 😋☕"]]]];
+const HELP_G=[["① 바로가기 만들기 (처음 한 번)", ["<b>PC</b>: 크롬이나 엣지로 열고 → 오른쪽 위 <b>바탕화면에 바로가기 만들기</b>", "<b>폰</b>: 링크를 <b>크롬</b>으로 열고 → <b>홈 화면에 바로가기 추가</b>", "다음부터는 <b>영수증패스</b> 아이콘으로 열기"]], ["② 서류 만들기", ["<b>＋</b> 누르고 서류 종류 고르기", "영수증 <b>사진 찍기</b> (여러 장 OK)", "날짜·금액이 <b>노란 형광펜</b>과 맞는지 확인", "<b>제목</b> 쓰고 → <b>저장하고 인쇄</b>"]], ["③ 폰 ↔ PC 연동", ["폰에서 찍고 → <b>작성 완료 → PC로 보내기</b>", "서류는 PC에서 쓰려면 → 폰 첫 화면 <b>영수증만 보낼래요!</b>", "PC에서 <b>폰에서 찍은 영수증</b> 누르면 이어서 쓰기", "처음 한 번만 <b>구글 로그인</b>"]], ["④ 사진 잘 찍기", ["영수증 <b>펴서, 밝은 곳에서, 한 장씩</b>", "\"못 읽었어요\"가 뜨면 → 다시 찍거나 직접 입력"]], ["⑤ 꼭 기억!", ["자동으로 읽은 숫자는 <b>틀릴 수 있어요. 저장 전에 꼭 확인!</b>", "사진과 서류는 <b>내 폰·PC와 내 구글 드라이브에만</b> 저장돼요."]]], HELP_F=[["🔒 안심하고 쓰기", [["내 영수증이 다른 사람에게 보이나요?", "아니요. <b>내 폰·PC와 내 구글 드라이브에만</b> 저장돼요. 만든 사람도 볼 수 없어요."], ["구글 로그인하면 내 드라이브를 다 보나요?", "아니요. 영수증 하이패스가 만든 파일만 다룰 수 있어요."], ["카드번호가 찍힌 영수증도 괜찮나요?", "괜찮아요. 사진은 밖으로 나가지 않고, 카드번호는 금액으로 읽지 않아요."]]], ["📲 처음 시작하기", [["꼭 설치해야 하나요?", "아니요. 링크만 열어도 쓸 수 있어요. 바로가기를 만들면 다음에 열기 편해요."], ["비용이 드나요?", "아니요. 무료예요."], ["인터넷이 안 돼도 쓸 수 있나요?", "한 번 열어 둔 뒤에는 작성과 저장이 돼요. PC로 보내기는 인터넷이 필요해요."], ["기안자 이름이나 계좌를 바꾸고 싶어요.", "오른쪽 위 <b>기안자 → 변경</b>을 눌러요."]]], ["📷 영수증 올리기", [["\"못 읽었어요\"가 떠요.", "영수증을 펴서 밝은 곳에서 다시 찍거나 직접 입력해 주세요."], ["영수증을 잘못 올렸어요.", "사진 오른쪽 위 <b>×</b>를 누르면 빠져요. 실수로 뺐으면 <b>되돌리기</b>를 누르세요."], ["증빙 사진도 올려야 해요.", "그냥 올리면 돼요. <b>증빙자료</b>(주차증 등)는 영수증 옆에 사진으로만 붙고, <b>내역과 금액에는 따로 들어가지 않아요</b>. 잘못 들어갔으면 사진 아래 이름표를 눌러 영수증 ⇄ 증빙자료를 바꾸세요."], ["영수증 두 장을 한 번에 찍었어요.", "자동으로 나눠 읽어요. 겹쳐 있으면 못 나누니 한 장씩 찍어 주세요."]]], ["📝 서류 만들기·저장·출력", [["날짜나 금액이 틀리게 들어갔어요.", "그 칸을 눌러 직접 고칠 수 있어요. 영수증 사진의 노란 형광펜과 비교해 보세요."], ["출장보고서 식대는 어떻게 나눠요?", "영수증 시간을 보고 <b>조식·중식·석식</b>을 임의로 골라 둬요. 사정에 맞게 목록에서 바꿔 주세요. 시간을 못 읽으면 비워 둬요."], ["비용청구서 한 장에 몇 건까지 들어가요?", "<b>9건</b>까지예요. 넘으면 <b>나눠서 새 문서로</b>를 눌러요."], ["계좌를 서류마다 다르게 할 수 있나요?", "네. 서류의 <b>지급계좌</b> 칸에서 골라요. 등록 안 한 계좌는 <b>직접 입력</b>을 눌러요."], ["출력하면 영수증과 증빙 사진도 같이 나와요?", "네. 서류 다음 쪽에 영수증과 증빙 사진이 붙어서 함께 출력돼요. 따로 인쇄할 필요 없어요."], ["인쇄는 어떻게 해요?", "작성 완료 뒤 마지막 화면에서 골라요.<br>· <b>인쇄하기</b>: 바로 인쇄 창이 떠요. 파일은 PC에 안 남고 <b>내 문서</b>에만 보관돼요.<br>· <b>저장하고 인쇄</b>: PC 저장 폴더에 한글 파일로 저장한 뒤 바로 인쇄 창이 떠요.<br>· <b>저장하기</b>: PC 저장 폴더에 저장만 해요.<br>인쇄 창에서 <b>인쇄</b>를 한 번 눌러야 뽑혀요."], ["인쇄만 했는데 저장됐나요?", "네. <b>내 문서</b>에 기록과 서류가 그대로 보관돼요. 나중에 파일 이름을 눌러 미리 보거나, 연필 모양을 눌러 고친 뒤 다시 저장·인쇄할 수 있어요."], ["저장 위치를 바꾸고 싶어요.", "마지막 화면 <b>내 문서</b> 아래 <b>PC 저장 위치 → 바꾸기</b>를 누르고 폴더를 골라요. 다음부터는 그 폴더에 자동으로 저장돼요. 폴더 고르기는 <b>크롬·엣지 PC</b>에서만 돼요. 다른 브라우저나 폰은 다운로드 폴더에 저장돼요."], ["저장 공간이 부족하다고 떠요.", "이미 저장·인쇄한 문서의 영수증 사진을 먼저 자동으로 줄여요. 그래도 모자라면 정리 창이 떠요. <b>내 문서 → 왼쪽 아래 영수증 사진 정리</b>에서도 할 수 있어요. 사진만 지워지고 문서 기록과 금액은 남아요."], ["식대가 한도를 넘었다고 떠요.", "식대는 <b>끼니마다 1인 1만원</b>까지 청구해요. 간식·다과·커피도 같아요. 메뉴 값이 달라도 <b>총액</b>으로 따져요(예: 2명이 12,000원+8,000원이면 괜찮아요). 영수증 금액은 그대로 쓰고, 작성 완료를 누를 때 넘은 줄이 있으면 알려 줘요. <b>한도까지만 청구</b>를 누르면 금액이 인원×1만원으로 바뀌어요."], ["처음부터 다시 쓰고 싶어요.", "사진 칸 위 <b>새로 쓰기</b>를 누르면 영수증과 적은 내용이 비워져요. 실수로 눌렀으면 바로 뜨는 <b>되돌리기</b>를 누르세요. 위쪽 1·2·3의 <b>1</b>은 내용을 그대로 둔 채 영수증 올리기로 돌아가요."], ["첫 화면으로 가고 싶어요.", "왼쪽 위 노란 <b>영수증 하이패스</b> 표지판을 누르세요. 쓰던 문서는 위쪽 탭에 그대로 남아 있어요."], ["저장한 파일이 안 열려요.", "한글 파일(.hwpx)은 <b>한글 2014 이후 버전</b>에서 열려요. 옛 한글이거나 한글이 없으면 이렇게 해 보세요.<br>· <b>네이버 웨일</b>을 열고 파일을 창에 끌어다 놓기<br>· 한컴 홈페이지에서 무료 <b>한컴오피스 뷰어</b> 받기<br>· 그래도 안 되면 <b>저장 설정 → 한글이 없을 때: PDF로 저장</b>"], ["PDF로 저장하면 뭐가 달라요?", "내용은 같아요. 다만 칸이 늘어나지 않아서 <b>적요는 두 줄까지만</b> 들어가요. 적요가 길면 한글 파일로 저장해 주세요."], [".hwp 파일로 저장할 수 있나요?", "영수증 하이패스는 한글 파일(.hwpx)로 저장해요. .hwp가 꼭 필요하면 한글에서 연 뒤 [다른 이름으로 저장] → [한글 문서(*.hwp)]를 골라 주세요."], ["서류를 여러 개 동시에 써도 되나요?", "네. 위쪽 <b>＋</b>로 탭을 여러 개 열 수 있어요. 색으로 종류가 구분돼요."], ["저장한 서류는 어디 있나요?", "<b>내 문서</b>에서 월별·종류별로 찾을 수 있어요. 제목이나 금액으로 검색도 돼요. <b>파일 이름을 누르면 미리보기</b>가 떠요. 인쇄만 한 서류도 여기 보관돼요."], ["저장한 서류를 고치고 싶어요.", "<b>내 문서</b>에서 서류 옆 연필 모양을 누르면 다시 열려요."]]], ["🔄 폰 ↔ PC 연동", [["폰에서 찍은 게 PC에 안 떠요.", "폰과 PC가 <b>같은 구글 계정</b>으로 로그인했는지 확인해 주세요."], ["텔레그램으로 뭐가 보내져요?", "<b>영수증 사진</b>이 보내져요. 서류는 <b>PC로 보내기</b>를 눌러 PC에서 저장해 주세요."], ["서류는 PC에서 쓰고 싶어요.", "폰 첫 화면 <b>영수증만 보낼래요!</b>를 누르고 찍어서 보내면, PC의 <b>폰에서 찍은 영수증</b>에 떠요."], ["텔레그램으로 보내기가 안 눌려요.", "카톡이나 텔레그램 안에서 열었을 수 있어요. <b>영수증패스 아이콘</b>이나 <b>크롬</b>으로 열어 주세요."]]], ["🛠 문제가 생겼을 때", [["화면이 예전 그대로예요.", "<b>새 버전이 있어요</b> 알림을 누르거나, 바로가기를 껐다 다시 열어 주세요."], ["쓰던 서류가 사라졌어요.", "저장 전 서류는 그 폰이나 PC에만 남아요. 다른 기기로 옮기려면 <b>PC로 보내기</b>를 써 주세요."], ["그래도 안 되면?", "조혜진 국장에게 물어보세요. 답변 비용은 커피 한 잔~ 영수증은 안 끊어 드려요! 😋☕"]]]];
 if(window.RP_dbg) RP_dbg.HELP={G:HELP_G,F:HELP_F};
 
 /* 사용법: 실제 화면 그림으로 */
-const HELP_S=[{"t": "① 바로가기 만들기", "steps": [{"h": "바로가기 만들기", "pc": "크롬이나 엣지로 영수증 하이패스를 열면 오른쪽 위에 <b>바탕화면에 바로가기 만들기</b> 버튼이 보여요. 누른 뒤 <b>설치</b>를 누르면 바탕화면에 아이콘이 생겨요.", "m": "링크를 <b>크롬</b>으로 열면 화면 맨 위에 <b>홈 화면에 바로가기 추가</b> 안내가 떠요. 노란 <b>추가</b>를 누르세요.", "img": "1a", "im": {"m": "m_1a", "pc": "pc_1a"}}, {"h": "다음부터는 아이콘으로 열기", "d": "바탕화면이나 홈 화면의 <b>영수증패스</b> 아이콘을 누르면 바로 열려요. 카톡·텔레그램 안에서 링크로 열면 보내기가 안 될 수 있어요.", "im": {"m": null, "pc": null}}]}, {"t": "② 서류 만들기", "steps": [{"h": "노란 ＋ 누르기", "d": "작성 칸 위쪽 검은 줄 맨 오른쪽에 있는 노란 테두리 <b>＋</b>를 누르세요.", "img": "2a", "im": {"m": "m_2a", "pc": "pc_2a"}}, {"h": "만들 서류 고르기", "d": "<b>비용청구서 · 출장보고서 · 기안서</b> 중 하나를 누르면 새 서류가 열려요. 서류마다 색이 달라서 여러 개를 열어도 헷갈리지 않아요.", "img": "2b", "im": {"m": "m_2b", "pc": "pc_2b"}}, {"h": "영수증 올리기", "pc": "회색 칸의 노란 <b>카메라</b>를 눌러 사진을 고르거나, 사진 파일을 회색 칸에 끌어다 놓으세요. 여러 장을 한꺼번에 올려도 돼요.", "m": "화면 맨 아래 왼쪽 <b>영수증 찍기</b>를 누르고 영수증을 찍으세요. 계속 찍으면 같은 서류에 한 장씩 쌓여요.", "img": "2c", "im": {"m": "m_2c", "pc": "pc_2c"}}, {"h": "노란 형광펜과 비교하기", "d": "날짜와 금액이 자동으로 들어가요. 사진 속 <b>노란 형광펜</b> 부분과 오른쪽 날짜·금액이 같은지 보세요. 다르면 그 칸을 눌러 고치면 돼요.", "img": "2d", "imgm": "pc_2d", "im": {"m": "pc_2d", "pc": "pc_2d"}}, {"h": "제목 쓰기", "d": "<b>제목</b> 칸에 예: \"12/17 야근 식대\"처럼 쓰세요. 아래 적요에도 똑같이 들어가요.", "img": "2e", "im": {"m": "m_2e", "pc": "pc_2e"}}, {"h": "작성 완료 누르기", "pc": "작성 칸 아래 노란 <b>작성 완료</b>를 누르세요. 위쪽 1·2·3 중 <b>3</b>을 눌러도 돼요.", "m": "화면 맨 아래 오른쪽 노란 <b>작성 완료</b>를 누르세요.", "img": "2f", "im": {"m": "m_2f", "pc": null}}, {"h": "확인하고 저장·인쇄", "pc": "가운데 <b>출력 미리보기</b>를 확인하고 노란 <b>저장하고 인쇄</b>나 <b>저장하기</b>를 누르세요. 확인했는지 한 번 더 물어봐요. 저장한 한글 파일을 열어 인쇄하면 돼요. 미리보기와 사진 사이 노란 선을 끌면 미리보기 크기가 바뀌어요.", "m": "<b>PC로 보내기</b>, <b>텔레그램으로 사진 보내기</b>, <b>한글 파일로 저장</b> 중 하나를 누르세요. 서류 모양은 <b>눌러서 미리보기</b>로 볼 수 있어요.", "img": "2g", "imgm": "m_3a", "im": {"m": "m_3a", "pc": "pc_2g"}}]}, {"t": "③ 폰 ↔ PC 연동", "steps": [{"h": "영수증만 보내기", "d": "서류는 PC에서 쓰고 싶으면, 폰 첫 화면 <b>영수증만 보낼래요!</b>를 누르세요. 영수증을 찍고 <b>PC로 보내기</b>를 누르면 끝이에요.", "im": {"m": "m_3q", "pc": "m_3q"}}, {"h": "폰에서 보내기", "d": "폰에서 <b>작성 완료 → PC로 보내기</b>를 누르세요. 처음 한 번만 구글 로그인을 해요.", "img": "3a", "imgpc": "m_3a", "im": {"m": "m_3a", "pc": "m_3a"}}, {"h": "PC에서 받기", "d": "PC 오른쪽 위 흰 버튼 <b>폰에서 찍은 영수증</b>을 누르면 폰에서 보낸 것이 떠요. <b>영수증만</b> 보낸 사진은 넣을 서류(비용청구서·출장보고서·기안서)를 고른 뒤 가져와요. 폰과 PC가 <b>같은 구글 계정</b>이어야 해요.", "img": "3b", "imgm": "pc_3b", "im": {"m": "pc_3b", "pc": "pc_3b"}}]}, {"t": "④ 사진 잘 찍기", "steps": [{"h": "펴서, 밝은 곳에서, 한 장씩", "d": "구겨진 영수증은 펴고, 그림자 없이 밝은 곳에서, 화면에 영수증이 꽉 차게 찍으세요.", "im": {"m": null, "pc": null}}, {"h": "\"못 읽었어요\"가 뜨면", "d": "다시 찍거나, 날짜·금액 칸을 눌러 직접 입력하세요. 서류는 똑같이 만들어져요.", "im": {"m": null, "pc": null}}]}, {"t": "⑤ 꼭 기억!", "steps": [{"h": "저장 전에 꼭 확인", "d": "자동으로 읽은 숫자는 <b>틀릴 수 있어요.</b> 저장 전에 노란 형광펜과 꼭 비교하세요.", "im": {"m": null, "pc": null}}, {"h": "내 것은 나만 봐요", "d": "사진과 서류는 <b>내 폰·PC와 내 구글 드라이브에만</b> 저장돼요.", "im": {"m": null, "pc": null}}]}]; let helpSec=0;
+const HELP_S=[{"t": "① 바로가기 만들기", "steps": [{"h": "바로가기 만들기", "pc": "크롬이나 엣지로 영수증 하이패스를 열면 오른쪽 위에 <b>바탕화면에 바로가기 만들기</b> 버튼이 보여요. 누른 뒤 <b>설치</b>를 누르면 바탕화면에 아이콘이 생겨요.", "m": "링크를 <b>크롬</b>으로 열면 화면 맨 위에 <b>홈 화면에 바로가기 추가</b> 안내가 떠요. 노란 <b>추가</b>를 누르세요.", "img": "1a", "im": {"m": "m_1a", "pc": "pc_1a"}}, {"h": "다음부터는 아이콘으로 열기", "d": "바탕화면이나 홈 화면의 <b>영수증패스</b> 아이콘을 누르면 바로 열려요. 카톡·텔레그램 안에서 링크로 열면 보내기가 안 될 수 있어요.", "im": {"m": null, "pc": null}}]}, {"t": "② 서류 만들기", "steps": [{"h": "노란 ＋ 누르기", "d": "작성 칸 위쪽 검은 줄 맨 오른쪽에 있는 노란 테두리 <b>＋</b>를 누르세요.", "img": "2a", "im": {"m": "m_2a", "pc": "pc_2a"}}, {"h": "만들 서류 고르기", "d": "<b>비용청구서 · 출장보고서 · 기안서</b> 중 하나를 누르면 새 서류가 열려요. 서류마다 색이 달라서 여러 개를 열어도 헷갈리지 않아요.", "img": "2b", "im": {"m": "m_2b", "pc": "pc_2b"}}, {"h": "영수증 올리기", "pc": "회색 칸의 노란 <b>카메라</b>를 눌러 사진을 고르거나, 사진 파일을 회색 칸에 끌어다 놓으세요. 여러 장을 한꺼번에 올려도 돼요. 사진 칸과 작성 칸 사이 <b>노란 손잡이</b>를 끌면 두 칸 크기를 바꿀 수 있어요.", "m": "화면 맨 아래 왼쪽 <b>영수증 찍기</b>를 누르고 영수증을 찍으세요. 계속 찍으면 같은 서류에 한 장씩 쌓여요.", "img": "2c", "im": {"m": "m_2c", "pc": "pc_2c"}}, {"h": "노란 형광펜과 비교하기", "d": "날짜와 금액이 자동으로 들어가요. 사진 속 <b>노란 형광펜</b> 부분과 오른쪽 날짜·금액이 같은지 보세요. 다르면 그 칸을 눌러 고치면 돼요.", "img": "2d", "imgm": "pc_2d", "im": {"m": "pc_2d", "pc": "pc_2d"}}, {"h": "제목 쓰기", "d": "<b>제목</b> 칸에 예: \"12/17 야근 식대\"처럼 쓰세요. 아래 적요에도 똑같이 들어가요.", "img": "2e", "im": {"m": "m_2e", "pc": "pc_2e"}}, {"h": "작성 완료 누르기", "pc": "작성 칸 아래 노란 <b>작성 완료</b>를 누르세요. 위쪽 1·2·3 중 <b>3</b>을 눌러도 돼요. 식대가 <b>1인 1만원</b>을 넘는 줄이 있으면 전액 청구할지 먼저 물어봐요.", "m": "화면 맨 아래 오른쪽 노란 <b>작성 완료</b>를 누르세요.", "img": "2f", "im": {"m": "m_2f", "pc": null}}, {"h": "확인하고 저장·인쇄", "pc": "가운데 <b>출력 미리보기</b>를 확인하고 <b>인쇄하기</b>(바로 인쇄), <b>저장하고 인쇄</b>(PC에 저장 후 바로 인쇄), <b>저장하기</b>(PC에 저장만) 중 하나를 누르세요. 확인했는지 한 번 더 물어봐요. 어느 것을 눌러도 <b>내 문서</b>에 보관돼요. PC 저장 폴더는 <b>내 문서</b> 아래 <b>바꾸기</b>로 정해요. 미리보기와 사진 사이 노란 선을 끌면 미리보기 크기가 바뀌어요.", "m": "<b>PC로 보내기</b>, <b>텔레그램으로 사진 보내기</b>, <b>한글 파일로 저장</b> 중 하나를 누르세요. 서류 모양은 <b>눌러서 미리보기</b>로 볼 수 있어요.", "img": "2g", "imgm": "m_3a", "im": {"m": "m_3a", "pc": "pc_2g"}}]}, {"t": "③ 폰 ↔ PC 연동", "steps": [{"h": "영수증만 보내기", "d": "서류는 PC에서 쓰고 싶으면, 폰 첫 화면 <b>영수증만 보낼래요!</b>를 누르세요. 영수증을 찍고 <b>PC로 보내기</b>를 누르면 끝이에요.", "im": {"m": "m_3q", "pc": "m_3q"}}, {"h": "폰에서 보내기", "d": "폰에서 <b>작성 완료 → PC로 보내기</b>를 누르세요. 처음 한 번만 구글 로그인을 해요.", "img": "3a", "imgpc": "m_3a", "im": {"m": "m_3a", "pc": "m_3a"}}, {"h": "PC에서 받기", "d": "PC 오른쪽 위 흰 버튼 <b>폰에서 찍은 영수증</b>을 누르면 폰에서 보낸 것이 떠요. <b>영수증만</b> 보낸 사진은 넣을 서류(비용청구서·출장보고서·기안서)를 고른 뒤 가져와요. 폰과 PC가 <b>같은 구글 계정</b>이어야 해요.", "img": "3b", "imgm": "pc_3b", "im": {"m": "pc_3b", "pc": "pc_3b"}}]}, {"t": "④ 사진 잘 찍기", "steps": [{"h": "펴서, 밝은 곳에서, 한 장씩", "d": "구겨진 영수증은 펴고, 그림자 없이 밝은 곳에서, 화면에 영수증이 꽉 차게 찍으세요.", "im": {"m": null, "pc": null}}, {"h": "\"못 읽었어요\"가 뜨면", "d": "다시 찍거나, 날짜·금액 칸을 눌러 직접 입력하세요. 서류는 똑같이 만들어져요.", "im": {"m": null, "pc": null}}]}, {"t": "⑤ 꼭 기억!", "steps": [{"h": "저장 전에 꼭 확인", "d": "자동으로 읽은 숫자는 <b>틀릴 수 있어요.</b> 저장 전에 노란 형광펜과 꼭 비교하세요.", "im": {"m": null, "pc": null}}, {"h": "내 것은 나만 봐요", "d": "사진과 서류는 <b>내 폰·PC와 내 구글 드라이브에만</b> 저장돼요.", "im": {"m": null, "pc": null}}]}]; let helpSec=0;
 function guideHTML(){ const dev=isPhone()?'m':'pc'; const sec=HELP_S[helpSec];
   return `<div class="chips">${HELP_S.map((s,k)=>`<button type="button" class="${k===helpSec?'on':''}" data-sec="${k}">${s.t}</button>`).join('')}</div>`
    +sec.steps.map((st,k)=>{ const im=st.im[dev]; const d=st[dev]||st.d; return `<div class="gstep"><div class="gh"><span class="gn">${k+1}</span><b>${st.h}</b></div><p>${d}</p>${im?`<img src="img/guide/${im}.jpg" alt="${st.h} 화면" loading="lazy">`:''}</div>`; }).join('')
@@ -3264,12 +3429,12 @@ const _sdFin=showDone; showDone=function(d,w,p){ _sdFin(d,w,p); finFill(d); };
 /* PC: 노란 선을 끌어 미리보기 크기 조절 */
 (function(){ const v=$('#vDone'), h=$('#pvDrag'); let drag=null;
   const RW=()=>{ const a=v.querySelector('aside.fin'); return a?a.getBoundingClientRect().width:300; };
-  const apply=lw=>{ if(lw==null){ v.style.removeProperty('--lw'); } else v.style.setProperty('--lw',Math.round(lw)+'px'); fitPreview(); };
+  const apply=lw=>{ if(lw==null){ v.style.removeProperty('--lw'); } else v.style.setProperty('--lw',Math.round(lw/ZM())+'px'); fitPreview(); };
   const clampLw=x=>{ const W=v.getBoundingClientRect().width, r=RW(); return Math.max(W*0.18,Math.min(x,W-r-340)); };
   const restore=()=>{ if(isPhone()) return apply(null); const f=store.get('rp_lw'); if(f){ apply(clampLw(f*v.getBoundingClientRect().width)); } };
   h.addEventListener('pointerdown',e=>{ if(isPhone()) return; drag={x:e.clientX,lw:v.querySelector('.finpv').getBoundingClientRect().left-v.getBoundingClientRect().left}; h.setPointerCapture(e.pointerId); document.body.classList.add('pvdragging'); e.preventDefault(); });
   h.addEventListener('pointermove',e=>{ if(!drag) return; apply(clampLw(drag.lw+(e.clientX-drag.x))); });
-  const up=()=>{ if(!drag) return; drag=null; document.body.classList.remove('pvdragging'); const lw=parseFloat(v.style.getPropertyValue('--lw')); if(lw) store.set('rp_lw',lw/v.getBoundingClientRect().width); setTimeout(fitPreview,50); };
+  const up=()=>{ if(!drag) return; drag=null; document.body.classList.remove('pvdragging'); const lw=parseFloat(v.style.getPropertyValue('--lw'))*ZM(); if(lw) store.set('rp_lw',lw/v.getBoundingClientRect().width); setTimeout(fitPreview,50); };
   h.addEventListener('pointerup',up); h.addEventListener('pointercancel',up);
   h.addEventListener('dblclick',()=>{ store.set('rp_lw',null); apply(null); setTimeout(fitPreview,50); });
   window.addEventListener('resize',()=>{ if(!v.hidden) restore(); });
@@ -3284,6 +3449,145 @@ refresh=function(full){ if(cur){ const c=docs.find(x=>x.id===cur); if(c&&c.close
 const _checks2=renderChecks;
 renderChecks=function(){ _checks2(); renderTot(); };
 accts();
+
+/* =========================================================
+   2026-11 개선: 식대 한도 · 1단계 · 홈 · 주의 문구 · 항목 색 · 저장/인쇄
+   ========================================================= */
+/* ---- 항목 색 (식대 · 숙박비 · 교통비 · 주차비) ---- */
+const KGROUP=k=>MEALS.includes(k)?'meal':k==='숙박비'?'stay':(k==='교통비'||k==='유류비')?'move':k==='주차비'?'park':'etc';
+const KNAME={meal:'식대',stay:'숙박비',move:'교통비',park:'주차비',etc:'기타'};
+function rcGroup(d,r){ if(r.kind==='증빙자료') return 'proof'; if(d.type!=='trip') return 'etc'; const it=rcItem(d,r); if(it) return KGROUP(itemK(it)); const l=rcLabel(d,r); return KGROUP(l); }
+function paintGroups(){ const d=curDoc(); if(!d) return;
+  if(d.type==='trip'){
+    document.querySelectorAll('#editor table.rows tbody tr').forEach((tr,i)=>{ const r=d.items[i]; if(!r) return; tr.dataset.g=KGROUP(itemK(r)); });
+    document.querySelectorAll('#timeline .te[data-big]').forEach(b=>{ const r=d.receipts[+b.dataset.big]; if(r) b.dataset.g=rcGroup(d,r); });
+    document.querySelectorAll('#stage .rg[data-big]').forEach(b=>{ const r=d.receipts[+b.dataset.big]; if(r) b.dataset.g=rcGroup(d,r); });
+    const tl=$('#timeline .sum'); if(tl){ const G={}; tripItems(d).forEach(r=>{ const g=KGROUP(itemK(r)); G[g]=(G[g]||0)+num(r.amount); });
+      tl.innerHTML=['meal','stay','move','park','etc'].filter(g=>G[g]).map(g=>`<div data-g="${g}"><span><i class="gdot"></i>${KNAME[g]}</span><b>${won(G[g])}</b></div>`).join('')+`<div class="tot"><span>합계</span><b>${won(totalOf(d))}</b></div>`; }
+  } }
+
+/* ---- 식대 한도: 끼니당 1인 1만원 (간식·다과·커피 포함) ---- */
+const MEAL_CAP=10000;
+function isMealRow(d,r){ if(d.type==='trip') return MEALS.includes(itemK(r))||r.cat==='식대';
+  if(d.type==='bill'){ const g=guessCat(r.desc||''); return g==='식대'; } return false; }
+function capRows(d){ const L=d.type==='bill'?billRows(d):d.type==='trip'?tripItems(d):[];
+  return L.filter(r=>{ const p=num(r.people), a=num(r.amount); if(!p||!a||!isMealRow(d,r)) return false; if(a<=p*MEAL_CAP) return false; return r.capAck!==a+'|'+p; }); }
+function capModal(d,list,done){ let m=document.getElementById('mCap'); if(!m){ m=document.createElement('div'); m.className='modal'; m.id='mCap'; document.body.appendChild(m); }
+  const rowTxt=r=>{ const p=num(r.people), a=num(r.amount), lim=p*MEAL_CAP; const nm=d.type==='trip'?outDesc(r):(r.desc||'식대'); const dt=d.type==='bill'&&r.date?fmtMDot(r.date)+' ':'';
+    return `<li><b>${esc(dt+nm)}</b><div class="capcalc"><span>인원 <em>${p}명</em></span><span>식대 기준 <em>1인 ${won(MEAL_CAP)}원</em></span><span>청구 한도 <em>${won(lim)}원</em></span><span>영수증 <em class="over">${won(a)}원</em></span></div><small>${won(a-lim)}원이 한도를 넘어요</small></li>`; };
+  m.innerHTML=`<div class="mbox capbox"><h3>식대가 1인 기준을 넘었어요</h3><p class="hint">식대는 끼니마다 <b>1인 ${won(MEAL_CAP)}원</b>까지 청구해요. 간식·다과·커피도 같아요.</p><ul class="caplist">${list.map(rowTxt).join('')}</ul>
+    <p class="capq">영수증 금액 전액을 청구할까요?</p>
+    <div class="mfoot capfoot"><button class="btn" type="button" data-cap="full">네, 전액 청구할게요</button><button class="btn pri" type="button" data-cap="lim">아니요, 한도까지만 청구할게요</button></div></div>`;
+  m.classList.add('on');
+  m.onclick=e=>{ const b=e.target.closest('[data-cap]'); if(!b){ if(e.target===m) m.classList.remove('on'); return; }
+    list.forEach(r=>{ const p=num(r.people); if(b.dataset.cap==='lim'){ r.amount=String(p*MEAL_CAP); if(r.auto) delete r.auto.amount; } r.capAck=num(r.amount)+'|'+p; });
+    d._touched=true; saveDraft(); m.classList.remove('on'); refresh(); toast(b.dataset.cap==='lim'?'한도 금액으로 바꿨어요':'영수증 금액 그대로 청구해요'); done&&done(); }; }
+const _ocCap=openConfirm;
+openConfirm=function(){ const d=curDoc(); if(d){ const L=capRows(d); if(L.length){ capModal(d,L,()=>_ocCap()); return; } } _ocCap(); };
+$('#btnConfirm').onclick=()=>openConfirm(); $('#btnPv').onclick=()=>openConfirm();
+{ const ms=$('#mSend'); const _h=ms.onclick; if(_h) ms.onclick=function(e){ const d=curDoc(); if(d){ const L=capRows(d); if(L.length){ capModal(d,L,()=>_h.call(ms,e)); return; } } return _h.call(ms,e); }; }
+
+/* ---- 1단계: 영수증 올리기 화면으로 (내용은 그대로) · 새로 쓰기 ---- */
+const _goStep=goStep;
+goStep=function(n){ _goStep(n); if(n!==1) return; stageAll=true; renderStage(); paintGroups();
+  const up=document.querySelector('#photo .up'); if(up){ up.classList.remove('pulse'); void up.offsetWidth; up.classList.add('pulse'); }
+  const d=curDoc(); if(d&&d.receipts.length) toast('영수증을 더 올리거나 뺄 수 있어요. 처음부터 쓰려면 ‘새로 쓰기’를 누르세요'); };
+document.querySelectorAll('#road .dots i').forEach(i=>{ const c=i.cloneNode(true); i.replaceWith(c); c.addEventListener('click',()=>goStep(+c.dataset.step)); c.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); goStep(+c.dataset.step); } }); });
+$('#photo .ph-h').insertAdjacentHTML('beforeend','<button type="button" class="resetbtn" id="resetDoc" title="이 문서를 처음 상태로">새로 쓰기</button>');
+$('#resetDoc').onclick=()=>{ const d=curDoc(); if(!d) return; const i=docs.indexOf(d); const n=newDoc(d.type); n.id=d.id; docs[i]=n; selRc=0; stageAll=true; $('#vDone').hidden=true; refresh(true);
+  undoBar('영수증과 적은 내용을 비웠어요',()=>{ const j=docs.findIndex(x=>x.id===d.id); if(j>=0) docs[j]=d; refresh(true); }); };
+
+/* ---- 노란 번호판: 첫 화면으로 ---- */
+$('#plateHome').onclick=()=>{ $('#vDone').hidden=true; document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on')); const h=$('#helpP'); if(h){ h.classList.remove('on'); document.body.classList.remove('helpdock'); }
+  setView('edit'); const empty=openDocs().find(d=>!d.receipts.length&&!step0(d)); if(empty) cur=empty.id; else { const t=(curDoc()||{}).type||'bill'; const n=newDoc(t); docs.push(n); cur=n.id; }
+  selRc=0; stageAll=true; refresh(true); window.scrollTo({top:0,behavior:'smooth'}); };
+function step0(d){ return (d.rows&&billRows(d).length)||(d.items&&tripItems(d).length)||num(d.amount)||(d.title||'').trim()||(d.place||'').trim(); }
+
+/* ---- 주의 문구 ---- */
+(function(){ let off=false; try{ off=sessionStorage.getItem('rp_caution')==='0'; }catch(e){}
+  if(off) return; const hd=document.querySelector('header.band'); if(!hd) return;
+  hd.insertAdjacentHTML('afterend',`<div class="caution" id="caution" role="note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>자동으로 읽은 금액과 날짜가 틀릴 수 있어요. 제출 전에 영수증과 한 번 더 확인해 주세요!</span><button type="button" aria-label="주의 문구 닫기" title="닫기 (다음에 열면 다시 보여요)">×</button></div>`);
+  $('#caution button').onclick=()=>{ $('#caution').remove(); try{ sessionStorage.setItem('rp_caution','0'); }catch(e){} }; })();
+
+/* ---- 인쇄하기 · 저장하고 인쇄 · 저장하기 ---- */
+function recordSaved(d,fmt,where,parts){ const ext={hwpx:'.hwpx',pdf:'.pdf',print:''}[fmt]||'';
+  saved=saved.filter(x=>x.id!==d.id||x.fmt!==fmt);
+  saved.unshift({id:d.id,name:outName(d)+ext,title:docLabel(d),type:d.type,month:monthOf(d),amount:totalOf(d),fmt,at:today(),parts:parts||folderParts(d),where:where||'',
+    text:[docLabel(d),d.title,d.note,d.place,d.detail,...(d.rows||[]).map(r=>r.desc+' '+r.memo),...(d.items||[]).map(r=>r.desc+' '+r.memo),won(totalOf(d))].join(' '),nrc:d.receipts.length});
+  saveSaved(); d.savedAt=today(); saveDraft(); }
+document.getElementById('vDone').addEventListener('click',e=>{ const b=e.target.closest('[data-done="printonly"]'); if(!b) return; e.stopPropagation();
+  const d=docs.find(x=>x.id===doneDoc)||curDoc(); if(!d) return; if(check(d).E.length){ toast('빠진 부분을 먼저 채워 주세요'); return; }
+  askSeen(()=>{ recordSaved(d,'print','인쇄함 · 내 문서에 보관'); doPrint([d]); toast('인쇄 창을 열었어요. 내 문서에도 보관했어요'); renderTabs(); }); },true);
+function renderPath(){ const n=$('#pathName'); if(!n) return; n.textContent=rootDir?rootDir.name:(canPick()?'아직 안 골랐어요 (처음 저장할 때 골라요)':'다운로드 폴더 (이 브라우저는 폴더를 못 골라요)');
+  const sp=$('#spSub'); if(sp) sp.textContent=rootDir?`${rootDir.name} 폴더에 저장하고 바로 인쇄해요`:'내 PC에 저장한 뒤 바로 인쇄해요'; }
+$('#pathChg').onclick=async e=>{ e.stopPropagation(); if(!canPick()){ toast('이 브라우저(사파리·파이어폭스·폰)에서는 다운로드 폴더에 저장돼요. 크롬·엣지에서는 폴더를 고를 수 있어요'); return; }
+  const h=await pickRoot(); if(h){ renderPath(); toast(`앞으로 ${h.name} 폴더에 자동으로 저장해요`); } };
+const _rdP=renderDest; renderDest=function(){ _rdP(); renderPath(); };
+const _rrnP=renderRootName; renderRootName=function(){ _rrnP(); renderPath(); };
+const _sdP=showDone; showDone=function(d,w,p){ _sdP(d,w,p); $('#donePath').textContent='이전 작성 서류 보기'; renderPath(); };
+
+/* ---- 내 문서: 파일 이름 누르면 미리보기 ---- */
+function openDocPv(id){ const d=docs.find(x=>x.id===id); if(!d){ toast('이 문서는 기록만 남아 있어서 미리볼 수 없어요'); return; }
+  let m=document.getElementById('mDocPv'); if(!m){ m=document.createElement('div'); m.className='modal'; m.id='mDocPv'; document.body.appendChild(m); }
+  m.innerHTML=`<div class="mbox dpbox"><div class="mhead"><b>${esc(outName(d))}</b><span class="dpacts"><button class="btn sm" type="button" data-dp="edit">${I_EDIT}고치기</button><button class="btn sm" type="button" data-dp="print">${I_PRINT}인쇄</button><button class="btn sm" type="button" data-dp="close">닫기</button></span></div><div class="dpwrap"><div class="dpscale"></div></div></div>`;
+  m.classList.add('on'); const sc=m.querySelector('.dpscale'); sc.innerHTML=docHTML(d); fitCells(sc);
+  const fit=()=>{ const w=m.querySelector('.dpwrap').clientWidth-24, pw=sc.firstElementChild?sc.firstElementChild.offsetWidth:794; const k=Math.min(1,w/pw); sc.style.transform=`scale(${k})`; sc.style.width=pw+'px'; sc.style.height=(sc.scrollHeight*k)+'px'; };
+  requestAnimationFrame(fit); ensureRcImgs(d).then(()=>{ if(m.classList.contains('on')){ sc.innerHTML=docHTML(d); fitCells(sc); fit(); } });
+  m.onclick=e=>{ const b=e.target.closest('[data-dp]'); if(!b){ if(e.target===m) m.classList.remove('on'); return; } m.classList.remove('on');
+    if(b.dataset.dp==='edit'){ cur=d.id; setView('edit'); refresh(true); } else if(b.dataset.dp==='print') doPrint([d]); }; }
+document.getElementById('vDocs').addEventListener('click',e=>{ const n=e.target.closest('[data-pv]'); if(!n) return; e.stopPropagation(); openDocPv(n.dataset.pv); },true);
+const _rDocsPv=renderDocs; renderDocs=function(){ _rDocsPv();
+  document.querySelectorAll('#flRows .fr:not(.h)').forEach(row=>{ const k=row.querySelector('[data-pick]'); if(!k) return; const id=k.dataset.pick.split('|')[0]; const nm=row.querySelector('.nm b'); if(nm){ nm.dataset.pv=id; nm.setAttribute('role','button'); nm.tabIndex=0; nm.title='눌러서 미리보기'; } });
+  document.querySelectorAll('#flRows .fmt').forEach(f=>{ if(f.textContent==='print') f.textContent='인쇄'; });
+  renderUsage(); };
+document.getElementById('vDocs').addEventListener('keydown',e=>{ const n=e.target.closest&&e.target.closest('[data-pv]'); if(n&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); openDocPv(n.dataset.pv); } });
+
+/* ---- 저장 공간: 오래 보관 요청 · 부족하면 사진 줄이기 → 정리 창 ---- */
+try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persisted().then(p=>{ if(!p) navigator.storage.persist(); }); }catch(e){}
+async function renderUsage(){ const box=document.querySelector('#vDocs .tree'); if(!box||!navigator.storage||!navigator.storage.estimate) return; let u=document.getElementById('usage');
+  if(!u){ box.insertAdjacentHTML('beforeend','<div class="usage" id="usage"></div>'); u=document.getElementById('usage'); }
+  try{ const e=await navigator.storage.estimate(); const mb=x=>x>=1e9?(x/1e9).toFixed(1)+'GB':Math.max(1,Math.round(x/1e6))+'MB'; const pct=e.quota?Math.min(100,e.usage/e.quota*100):0;
+    u.innerHTML=`<small>이 브라우저 보관 공간</small><div class="ubar"><i style="width:${pct.toFixed(1)}%"></i></div><span>${mb(e.usage||0)} 사용 · 남은 공간 약 ${mb(Math.max(0,(e.quota||0)-(e.usage||0)))}</span><button type="button" class="lnk" id="usageClean">영수증 사진 정리</button>`;
+    $('#usageClean').onclick=()=>openClean(); }catch(e){} }
+function shrinkBlob(blob,max,q){ return new Promise(res=>{ const u=URL.createObjectURL(blob), im=new Image(); im.onload=()=>{ const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)); const c=document.createElement('canvas'); c.width=Math.round(im.naturalWidth*k); c.height=Math.round(im.naturalHeight*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); c.toBlob(b=>res(b&&b.size<blob.size?b:blob),'image/jpeg',q); }; im.onerror=()=>{ URL.revokeObjectURL(u); res(blob); }; im.src=u; }); }
+let fullBusy=false;
+async function onStoreFull(){ if(fullBusy) return; fullBusy=true;
+  try{ toast('보관 공간이 부족해서 저장해 둔 문서의 영수증 사진을 줄이는 중이에요');
+    for(const d of docs.filter(x=>x.savedAt)) for(const r of d.receipts){ if(!r.blob||r._small) continue; const nb=await shrinkBlob(r.blob,1400,0.6); if(nb!==r.blob){ r.blob=nb; try{ URL.revokeObjectURL(r.url); }catch(e){} r.url=URL.createObjectURL(nb); } r._small=1; }
+    const map={}; docs.forEach(d=>{ if(d.receipts.length) map[d.id]=d.receipts.map(r=>({blob:r.blob,name:r.name,w:r.w,h:r.h,kind:r.kind,ocr:r.ocr||null,pdfText:r.pdfText||null,id:r.id,seq:r.seq,pblob:r._small?null:(r.pblob||null),pw:r.pw,ph:r.ph})); });
+    if(await IDB.set('rcpt',map)) toast('사진을 줄여서 저장했어요. 문서 내용은 그대로예요'); else openClean(true); }
+  finally{ fullBusy=false; } }
+function openClean(full){ let m=document.getElementById('mClean'); if(!m){ m=document.createElement('div'); m.className='modal'; m.id='mClean'; document.body.appendChild(m); }
+  const L=docs.filter(d=>d.savedAt&&d.receipts.length).sort((a,b)=>(a.savedAt||'')<(b.savedAt||'')?-1:1);
+  m.innerHTML=`<div class="mbox"><h3>${full?'보관 공간이 가득 찼어요':'영수증 사진 정리'}</h3><p class="hint">이미 저장·인쇄한 문서의 <b>영수증 사진만</b> 지워요. 문서 기록과 금액은 내 문서에 그대로 남고, PC에 저장한 한글 파일에는 사진이 그대로 들어 있어요. 오래된 것부터 보여요.</p>
+    <div class="cleanl">${L.length?L.map(d=>`<label><input type="checkbox" value="${d.id}" ${full?'checked':''}><span>${esc(outName(d))}<small>${esc(d.savedAt||'')} · 사진 ${d.receipts.length}장</small></span></label>`).join(''):'<p class="hint">정리할 사진이 없어요. 작성 중인 문서의 탭을 닫거나, 다른 문서를 먼저 저장해 주세요.</p>'}</div>
+    <div class="mfoot"><button class="btn" type="button" data-cl="no">닫기</button>${L.length?'<button class="btn pri" type="button" data-cl="ok">고른 문서 사진 지우기</button>':''}</div></div>`;
+  m.classList.add('on'); m.onclick=async e=>{ const b=e.target.closest('[data-cl]'); if(!b){ if(e.target===m) m.classList.remove('on'); return; }
+    if(b.dataset.cl==='ok'){ const ids=[...m.querySelectorAll('input:checked')].map(x=>x.value); let n=0; docs.forEach(d=>{ if(ids.includes(d.id)){ n+=d.receipts.length; d.receipts=[]; d.rcount=0; } }); saveDraft(); toast(`사진 ${n}장을 지웠어요`); renderUsage(); }
+    m.classList.remove('on'); }; }
+
+/* ---- 1·2단계: 사진 칸 ↔ 작성 칸 끌어서 크기 조절 ---- */
+const ZM=()=>parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+(function(){ const v=$('#vEdit'), f=v.querySelector('.form'); if(!f) return;
+  f.insertAdjacentHTML('afterbegin','<span class="fwdrag" id="fwDrag" title="끌어서 영수증 칸·작성 칸 크기 바꾸기 (두 번 누르면 처음 크기)" aria-hidden="true"></span>');
+  const h=$('#fwDrag'); let drag=null;
+  const W=()=>v.getBoundingClientRect().width; // 화면 px
+  const clamp=fw=>Math.max(380*ZM(),Math.min(fw,W()-(document.getElementById('photo').classList.contains('has-tl')?620:420)*ZM()));
+  const apply=fw=>{ if(fw==null){ v.classList.remove('fwset'); v.style.removeProperty('--fw'); } else { v.classList.add('fwset'); v.style.setProperty('--fw',Math.round(fw/ZM())+'px'); } requestAnimationFrame(()=>{ try{ renderStage(); }catch(e){} }); };
+  const restore=()=>{ if(isPhone()) return apply(null); const r=store.get('rp_fw'); if(r) apply(clamp(r*W())); };
+  h.addEventListener('pointerdown',e=>{ if(isPhone()) return; drag={x:e.clientX,fw:f.getBoundingClientRect().width}; h.setPointerCapture(e.pointerId); document.body.classList.add('fwdragging'); e.preventDefault(); });
+  h.addEventListener('pointermove',e=>{ if(!drag) return; const fw=clamp(drag.fw-(e.clientX-drag.x)); v.classList.add('fwset'); v.style.setProperty('--fw',Math.round(fw/ZM())+'px'); });
+  const up=()=>{ if(!drag) return; drag=null; document.body.classList.remove('fwdragging'); store.set('rp_fw',f.getBoundingClientRect().width/W()); renderStage(); };
+  h.addEventListener('pointerup',up); h.addEventListener('pointercancel',up);
+  h.addEventListener('dblclick',()=>{ store.set('rp_fw',null); apply(null); });
+  window.addEventListener('resize',restore); restore(); })();
+/* 이미지(PDF) 만들 때는 화면 배율을 잠깐 1로 */
+{ const wrapZ=fn=>async function(...a){ const el=document.documentElement; const o=el.style.zoom; el.style.zoom='1'; try{ return await fn.apply(this,a); } finally{ el.style.zoom=o; } };
+  pagesJpeg=wrapZ(pagesJpeg); pagePng=wrapZ(pagePng); }
+
+/* ---- 화면 갱신 훅 ---- */
+const _refresh3=refresh; refresh=function(full){ _refresh3(full); paintGroups(); };
+const _rs3=renderStage; renderStage=function(){ _rs3(); paintGroups(); };
 
 /* ---------------- 시작 ---------------- */
 loadRoot(); restoreRc(); renderDrive(); setView(ui.view==='docs'?'docs':'edit'); refresh();
